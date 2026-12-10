@@ -4,7 +4,7 @@ this is where all my skyrim plugins live. small mods, mostly things i wanted in 
 
 welcome to the lower-case paradise, a place where i do my best to not use those pesky ugly upper-case letters. will still use when its absolute necessary tho.
 
-they all follow the same few rules:
+they all follow the same pillars:
 
 - **pure skse.** well like, my mo2 tells me more than 3000 active mods, so i wanna save slots. that said, no .esp, no .esl, as little papyrus as possible. nothing to sort in the load order.
 - **menus in [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352), i dont like mcms that much, so never mcm.**
