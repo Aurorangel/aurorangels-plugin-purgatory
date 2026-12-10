@@ -1,0 +1,7 @@
+build/
+out/
+.vs/
+dist/
+vcpkg_installed/
+CMakeUserPresets.json
+*.log

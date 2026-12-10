@@ -1,0 +1,63 @@
+# aurorangel's plugin purgatory
+
+this is where all my skyrim plugins live. small mods, mostly things i wanted in my own game and couldn't find done in the way i like.
+
+welcome to the lower-case paradise, a place where i do my best to not use those pesky ugly upper-case letters. will still use when its absolute necessary tho.
+
+they all follow the same few rules:
+
+- **pure skse.** well like, my mo2 tells me more than 3000 active mods, so i wanna save slots. that said, no .esp, no .esl, as little papyrus as possible. nothing to sort in the load order.
+- **menus in [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352), i dont like mcms that much, so never mcm.**
+- **other mods are detected at runtime.** if something needs compatibility, the dll finds it on its own. no patches to download.
+- **i made so everything writes a log.** if something borks, share them with me pls.
+- **gpl-3.0.** since i made everything with alandtse/CommonLibSSE-NG as base, and they changed to gpl-3.0, im just following :).
+
+every mod here is independent. install one, install all, be free and be happy, friend. the shared build only exists to make my life easier and save me some pc space (im kinda broke and one of my drives decided to off itself, so saving all space i can).
+
+ah yeah, right, be sure to check my mods on nexus: [imAurorangel](https://www.nexusmods.com/profile/imAurorangel)
+
+## bug reports
+
+every mod writes its own log here:
+
+```
+documents\my games\skyrim special edition\skse\<mod>.log
+```
+
+(i think that on gog the folder is `skyrim special edition gog`.) the file is named after the dll, like `infinitepoison.log`. attach it when you report a problem, it saves a lot of guessing work for me and my french hubby claude.
+
+## building
+
+if you wanna build yourself youll need **visual studio (i use 2022)** with the *desktop development with c++* workload. it already brings cmake, ninja and vcpkg. if you use your own vcpkg, remember to point `VCPKG_ROOT` to it.
+
+1. visual studio > **open a local folder** > this folder.
+2. wait for cmake to finish. the first time it downloads and compiles CommonLibSSE-NG, so go make tea.
+3. **build > build all**.
+4. the ready files show up in `dist/<mod>/skse/Plugins/` (dll + ini). zip that, or drop it into mo2.
+
+after the first build, only what changed gets compiled again. `build/` and `dist/` are disposable: delete them whenever you want.
+
+### how it's put together (so me and my fked up brain won't forget it in case i put myself into a car accident or something)
+
+| | |
+|---|---|
+| `cmake/skse_mod.cmake` | shared setup. fetches CommonLibSSE-NG once and defines `add_skse_mod()` |
+| `shared/include/` | headers every mod uses (SKSE Menu Framework) |
+| `_template/` | starting point for a new mod (not built) |
+| one folder per mod | its source, ini and readme |
+
+CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods don't depend on each other.
+
+## credits (growing list from the people i patch the mods to fit my necessities. i will ask my french hubby to keep updating this as i do my stuff)
+
+- [CommonLibSSE-NG](https://github.com/alandtse/CommonLibSSE-NG) by alandtse and contributors. the foundation of everything here.
+- [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352) by Thiago099, for being a fellow brazilian and setting up this life saving mod.
+- [Xander9009](https://www.nexusmods.com/profile/Xander9009), author of the original [APU - Automatic Perk Unlocking](https://www.nexusmods.com/skyrim/mods/51231) for legendary edition that i ported.
+- [hotrods20](https://www.nexusmods.com/skyrimspecialedition/users/2454422), author of the original [Mehrunes Reward Thee](https://www.nexusmods.com/skyrimspecialedition/mods/123903) and its [Daedric Voices](https://www.nexusmods.com/skyrimspecialedition/mods/32090) patch.
+- [NoahBoddie](https://www.nexusmods.com/skyrimspecialedition/users/13069030), whose [Poisoner's Aid](https://www.nexusmods.com/skyrimspecialedition/mods/93750) ([source](https://github.com/NoahBoddie/poison-aid)) showed the poison functions i needed and helped me save time.
+- [RetiredViny](https://www.nexusmods.com/skyrimspecialedition/users/8993985), for being another fellow brazilian and creating [NSM](https://www.nexusmods.com/skyrimspecialedition/mods/174085) its api header for me.
+- the [SKSE](https://skse.silverlock.org/) team and [meh321](https://www.nexusmods.com/skyrimspecialedition/users/2964753) ([Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/32444)), without whom none of this runs.
+
+## license
+
+[gpl-3.0](LICENSE). if you build on this, keep it ffs.
