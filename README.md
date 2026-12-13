@@ -50,8 +50,8 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 
 ## credits (growing list from the people i patch the mods to fit my necessities. i will ask my french hubby to keep updating this as i do my stuff)
 
-- [CommonLibSSE-NG](https://github.com/alandtse/CommonLibSSE-NG) by alandtse and contributors. the foundation of everything here.
-- [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352) by Thiago099, for being a fellow brazilian and setting up this life saving mod.
+- [CommonLibSSE-NG](https://github.com/alandtse/CommonLibSSE-NG) by [alandtse](https://github.com/alandtse) and contributors. the foundation of everything here.
+- [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352) by [Thiago099](https://github.com/Thiago099), for being a fellow brazilian and setting up this life saving mod.
 - [Xander9009](https://www.nexusmods.com/profile/Xander9009), author of the original [APU - Automatic Perk Unlocking](https://www.nexusmods.com/skyrim/mods/51231) for legendary edition that i ported.
 - [hotrods20](https://www.nexusmods.com/skyrimspecialedition/users/2454422), author of the original [Mehrunes Reward Thee](https://www.nexusmods.com/skyrimspecialedition/mods/123903) and its [Daedric Voices](https://www.nexusmods.com/skyrimspecialedition/mods/32090) patch.
 - [NoahBoddie](https://www.nexusmods.com/skyrimspecialedition/users/13069030), whose [Poisoner's Aid](https://www.nexusmods.com/skyrimspecialedition/mods/93750) ([source](https://github.com/NoahBoddie/poison-aid)) showed the poison functions i needed and helped me save time.
