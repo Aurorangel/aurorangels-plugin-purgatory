@@ -56,6 +56,8 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 - [hotrods20](https://www.nexusmods.com/skyrimspecialedition/users/2454422), author of the original [Mehrunes Reward Thee](https://www.nexusmods.com/skyrimspecialedition/mods/123903) and its [Daedric Voices](https://www.nexusmods.com/skyrimspecialedition/mods/32090) patch.
 - [NoahBoddie](https://www.nexusmods.com/skyrimspecialedition/users/13069030), whose [Poisoner's Aid](https://www.nexusmods.com/skyrimspecialedition/mods/93750) ([source](https://github.com/NoahBoddie/poison-aid)) showed the poison functions i needed and helped me save time.
 - [RetiredViny](https://www.nexusmods.com/skyrimspecialedition/users/8993985), for being another fellow brazilian and creating [NSM](https://www.nexusmods.com/skyrimspecialedition/mods/174085) its api header for me.
+- [powerofthree](https://www.nexusmods.com/profile/powerofthree), whose [Moons and Stars - Sky Overhaul SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/73336) source showed me how the moon phases and paths work, so calendar wait menu matches the sky.
+- [AndrealletiusVIII](https://www.nexusmods.com/skyrimspecialedition/users/5646623), author of [HearthFires - Customizable Fertile Soil](https://www.nexusmods.com/skyrimspecialedition/mods/69559), the planter part of hearthfire homestead tweaks is my skse remake of it.
 - the [SKSE](https://skse.silverlock.org/) team and [meh321](https://www.nexusmods.com/skyrimspecialedition/users/2964753) ([Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/32444)), without whom none of this runs.
 
 ## license
