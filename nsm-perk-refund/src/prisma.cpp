@@ -157,6 +157,9 @@ namespace nsmperkrefund::prisma
     openPopup(ev.clientX, ev.clientY, () => send([owned[owned.length - 1]]), whole);
   }, true);
 
+  // nsm sent its data before this script existed: ask for it again (also gives us the selected actor).
+  if (typeof window.requestSkills === 'function') window.requestSkills();
+
   log('script ready');
   return 'ok';
 })();
