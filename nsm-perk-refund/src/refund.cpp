@@ -59,8 +59,10 @@ namespace nsmperkrefund::refund
 
     void handle_request(const char* a_text)
     {
+        SKSE::log::info("refund request received");
         const auto api = nsm::api();
         if (!api || !a_text) {
+            SKSE::log::error("refund request ignored: {}", api ? "empty request" : "not connected to the nsm api");
             return;
         }
 

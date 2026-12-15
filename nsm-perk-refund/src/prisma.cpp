@@ -31,6 +31,7 @@ namespace nsmperkrefund::prisma
 
         // name of the function the script calls to reach this dll.
         constexpr auto listener_name = "nsmRefundPerk";
+        constexpr auto log_listener_name = "nsmRefundPerkLog";
 
         api_t*        g_api = nullptr;
         create_view_t g_original_create_view = nullptr;
@@ -47,6 +48,7 @@ namespace nsmperkrefund::prisma
 (() => {
   if (window.__nsmPerkRefund) return;
   const state = window.__nsmPerkRefund = { data: null, popup: null };
+  const log = (text) => { try { if (typeof window.nsmRefundPerkLog === 'function') window.nsmRefundPerkLog(String(text)); } catch (e) {} };
 
   window.addEventListener('updateSkills', (e) => { state.data = e && e.detail ? e.detail : null; });
 
@@ -75,13 +77,14 @@ namespace nsmperkrefund::prisma
   };
 
   const send = (items) => {
-    if (!items.length || typeof window.nsmRefundPerk !== 'function') return;
+    if (!items.length) return;
     const actor = state.data && state.data.player ? String(state.data.player.id || '') : '';
     const lines = [actor].concat(items.map((r) => [
       r.perk,
       r.cost,
       r.customCosts.filter((c) => c && c.resourceId && (c.amount || 0) >= 1).map((c) => c.resourceId + '=' + c.amount).join(',')
     ].join('\t')));
+    if (typeof window.nsmRefundPerk !== 'function') { log('nsmRefundPerk is missing'); return; }
     window.nsmRefundPerk(lines.join('\n'));
   };
 
@@ -126,14 +129,16 @@ namespace nsmperkrefund::prisma
   document.addEventListener('mouseup', (ev) => {
     if (ev.button !== 2) return;
     const el = ev.target && ev.target.closest ? ev.target.closest('.perk-node-container') : null;
-    if (!el) return;
+    if (!el) { log('right click, but not on a perk'); return; }
     const props = reactProps(el);
-    if (!props || !props.node || props.isEditorMode || props.isPreview) return;
+    if (!props || !props.node) { log('right click on a perk, but its data was not found'); return; }
+    if (props.isEditorMode || props.isPreview) { log('right click ignored (editor or preview)'); return; }
 
     const trees = state.data && Array.isArray(state.data.trees) ? state.data.trees : [];
     const tree = trees.find((t) => t.name === props.treeName) || { nodes: [props.node] };
     const node = (tree.nodes || []).find((n) => n.id === props.node.id) || props.node;
     const owned = ranksOf(node).filter((r) => r.owned);
+    log('right click on ' + node.perk + ', tiers owned: ' + owned.length + ', data: ' + (state.data ? 'yes' : 'no'));
     if (!owned.length) return;
     ev.preventDefault();
 
@@ -141,6 +146,9 @@ namespace nsmperkrefund::prisma
     if (owned.length < 2) { whole(); return; }
     openPopup(ev.clientX, ev.clientY, () => send([owned[owned.length - 1]]), whole);
   }, true);
+
+  log('script ready');
+  return 'ok';
 })();
 )js";
 
@@ -149,18 +157,31 @@ namespace nsmperkrefund::prisma
             refund::handle_request(a_text);
         }
 
+        // messages from the script, only for the log (helps to find out what went wrong).
+        void on_script_log(const char* a_text)
+        {
+            SKSE::log::info("page: {}", a_text ? a_text : "");
+        }
+
+        void on_script_result(const char* a_result)
+        {
+            SKSE::log::info("script added to the nsm page, result: \"{}\"", a_result ? a_result : "");
+        }
+
         // nsm's page is ready: let nsm set it up first, then add the script.
         void on_nsm_dom_ready(PrismaView a_view)
         {
             if (g_nsm_dom_ready) {
                 g_nsm_dom_ready(a_view);
             }
-            if (!g_api || a_view == 0 || a_view != g_nsm_view.load()) {
+            SKSE::log::info("nsm page ready (view {})", a_view);
+            if (!g_api || a_view == 0) {
                 return;
             }
+            g_nsm_view = a_view;
             g_api->RegisterJSListener(a_view, listener_name, on_refund_request);
-            g_api->Invoke(a_view, page_script);
-            SKSE::log::info("right-click refund added to the nsm page");
+            g_api->RegisterJSListener(a_view, log_listener_name, on_script_log);
+            g_api->Invoke(a_view, page_script, on_script_result);
         }
 
         // "SkillMenu/index.html" is the nsm page (the folder in Data/PrismaUI/views).
@@ -179,6 +200,7 @@ namespace nsmperkrefund::prisma
         PrismaView hooked_create_view(api_t* a_self, const char* a_path, dom_ready_t a_on_dom_ready)
         {
             const bool nsm = is_nsm_page(a_path);
+            SKSE::log::info("prisma ui page created: {}{}", a_path ? a_path : "(none)", nsm ? " (nsm)" : "");
             if (nsm) {
                 g_nsm_dom_ready = a_on_dom_ready;
                 a_on_dom_ready = on_nsm_dom_ready;
@@ -214,7 +236,8 @@ namespace nsmperkrefund::prisma
         *slot = reinterpret_cast<std::uintptr_t>(&hooked_create_view);
         VirtualProtect(slot, sizeof(*slot), old_protect, &old_protect);
 
-        SKSE::log::info("watching prisma ui for the nsm page");
+        SKSE::log::info("watching prisma ui for the nsm page (CreateView {:X} -> {:X})",
+            reinterpret_cast<std::uintptr_t>(g_original_create_view), reinterpret_cast<std::uintptr_t>(&hooked_create_view));
         return true;
     }
 
