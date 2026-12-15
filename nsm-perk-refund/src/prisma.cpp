@@ -52,8 +52,15 @@ namespace nsmperkrefund::prisma
 
   window.addEventListener('updateSkills', (e) => { state.data = e && e.detail ? e.detail : null; });
 
+  // the perk data (node, treeName, ...) is a prop of the react component that draws the perk,
+  // not of the html element. so: find the element's react fiber and walk up to that component.
   const reactProps = (el) => {
-    for (const key in el) if (key.startsWith('__reactProps$')) return el[key];
+    let fiber = null;
+    for (const key in el) if (key.startsWith('__reactFiber$')) { fiber = el[key]; break; }
+    for (let i = 0; fiber && i < 12; i++, fiber = fiber.return) {
+      const p = fiber.memoizedProps;
+      if (p && p.node && p.node.perk !== undefined && p.treeName !== undefined) return p;
+    }
     return null;
   };
 
@@ -131,7 +138,10 @@ namespace nsmperkrefund::prisma
     const el = ev.target && ev.target.closest ? ev.target.closest('.perk-node-container') : null;
     if (!el) { log('right click, but not on a perk'); return; }
     const props = reactProps(el);
-    if (!props || !props.node) { log('right click on a perk, but its data was not found'); return; }
+    if (!props || !props.node) {
+      log('right click on a perk, but its data was not found (element keys: ' + Object.keys(el).join(',') + ')');
+      return;
+    }
     if (props.isEditorMode || props.isPreview) { log('right click ignored (editor or preview)'); return; }
 
     const trees = state.data && Array.isArray(state.data.trees) ? state.data.trees : [];
