@@ -50,8 +50,7 @@ namespace es::menu
             if (ImGuiMCP::Checkbox("dim the daylight", &s.dim)) {
                 settings::save();
             }
-            ImGuiMCP::SetItemTooltip("the light of the sun goes down with the part of the sun that is covered.");
-            slider("dimming strength", s.dim_strength, 0.0f, 1.0f, "%.2f", false);
+            ImGuiMCP::SetItemTooltip("the light of the sun goes down with the part of its disc that is covered (calculated from the area, no manual strength).");
             if (ImGuiMCP::Checkbox("log when a moon is close to the sun", &s.log_live)) {
                 settings::save();
             }
@@ -67,14 +66,38 @@ namespace es::menu
                 ImGuiMCP::TextDisabled("%s", "the sky has not been read yet (exterior needed).");
             }
 
+            ImGuiMCP::SeparatorText("test the dimming");
+            ImGuiMCP::SliderFloat("pretend the sun is covered", &s.test_cover, 0.0f, 1.0f, "%.2f");
+            ImGuiMCP::SetItemTooltip("only to see if the daylight really goes down in your setup. put it back to 0 after the test.");
+
             ImGuiMCP::SeparatorText("sky (for the forecast)");
+            ImGuiMCP::TextDisabled("sun path: %s", predict::sun_path_text().c_str());
+            {
+                static const char* names[] = { "from the community shaders file", "vanilla sun", "southern", "northern", "custom" };
+                if (ImGuiMCP::SliderInt("sun path", &s.sun_mode, 0, 4, names[std::clamp(s.sun_mode, 0, 4)])) {
+                    settings::save();
+                    predict::request_rebuild();
+                }
+                ImGuiMCP::SetItemTooltip("pick the same one you use in community shaders' sky sync. 0 reads its saved file (the file only changes when you save the preset there). the eclipses need a sun path that leans south.");
+                if (s.sun_mode == 4) {
+                    slider("custom angle", s.sun_custom_angle, -90.0f, 90.0f, "%.0f degrees", true);
+                    ImGuiMCP::SetItemTooltip("sky sync's CustomAngle: positive leans north, negative leans south.");
+                }
+            }
+            ImGuiMCP::TextDisabled("moon angles: %s", predict::moon_calibration_text().c_str());
+            ImGuiMCP::TextDisabled("sizes: %s", predict::size_text().c_str());
+            if (ImGuiMCP::Checkbox("sizes from community shaders", &s.cs_sizes)) {
+                settings::save();
+                predict::request_rebuild();
+            }
+            ImGuiMCP::SetItemTooltip("on: when physical sky is on, its sizes for the sun and the moons are used. off, or without community shaders: the game's settings (fSunBaseSize, iMasserSize, iSecundaSize).");
             slider("sun size", s.sun_radius, 0.5f, 6.0f, "%.1f degrees", true);
             slider("masser size", s.masser_radius, 0.5f, 6.0f, "%.1f degrees", true);
             slider("secunda size", s.secunda_radius, 0.5f, 6.0f, "%.1f degrees", true);
-            ImGuiMCP::SetItemTooltip("radius. only used until the real sizes are read from the sky.");
-            slider("masser path distance", s.masser_lateral, 0.0f, 30.0f, "%.1f degrees", true);
-            slider("secunda path distance", s.secunda_lateral, 0.0f, 30.0f, "%.1f degrees", true);
-            ImGuiMCP::SetItemTooltip("how far the moon passes from the sun when they line up. 0 = straight through the sun. change it if you use another sun path (community shaders sky sync).");
+            ImGuiMCP::SetItemTooltip("radius at the game's default sizes. the game's own size settings (fSunBaseSize, iMasserSize, iSecundaSize) scale it. the measured size from the sky wins when it can be read.");
+            slider("masser path height", s.masser_tilt, -60.0f, 60.0f, "%.1f degrees", true);
+            slider("secunda path height", s.secunda_tilt, -60.0f, 60.0f, "%.1f degrees", true);
+            ImGuiMCP::SetItemTooltip("height of the moon's circle in the sky (+ north, - south). used until it is measured. the moon and the sun are always this far apart (path height difference): if it is bigger than their sizes added, there is no eclipse.");
             slider("moon horizon", s.moon_horizon, -180.0f, 180.0f, "%.0f degrees", true);
             ImGuiMCP::SetItemTooltip("same as the horizon setting of the calendar wait menu.");
             if (ImGuiMCP::Button("recalculate forecast")) {

@@ -12,6 +12,7 @@ add_skse_mod(${PROJECT_NAME} SOURCES
     src/date.cpp
     src/notes.cpp
     src/events.cpp
+    src/eclipse.cpp
     src/moons.cpp
     src/missives.cpp
     src/waiter.cpp

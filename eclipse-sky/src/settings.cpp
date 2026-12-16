@@ -50,7 +50,6 @@ namespace es::settings
         Values v;
         v.force_order = read_bool("general", "bForceOrder", v.force_order);
         v.dim = read_bool("general", "bDimDaylight", v.dim);
-        v.dim_strength = std::clamp(read_float("general", "fDimStrength", v.dim_strength), 0.0f, 1.0f);
         v.log_live = read_bool("general", "bLogLive", v.log_live);
 
         v.sun_radius = (std::max)(0.1f, read_float("sky", "fSunRadius", v.sun_radius));
@@ -58,9 +57,12 @@ namespace es::settings
         v.secunda_radius = (std::max)(0.1f, read_float("sky", "fSecundaRadius", v.secunda_radius));
         v.sun_disc = std::clamp(read_float("sky", "fSunDisc", v.sun_disc), 0.1f, 1.0f);
         v.moon_disc = std::clamp(read_float("sky", "fMoonDisc", v.moon_disc), 0.1f, 1.0f);
-        v.masser_lateral = read_float("sky", "fMasserLateral", v.masser_lateral);
-        v.secunda_lateral = read_float("sky", "fSecundaLateral", v.secunda_lateral);
+        v.masser_tilt = read_float("sky", "fMasserTilt", v.masser_tilt);
+        v.secunda_tilt = read_float("sky", "fSecundaTilt", v.secunda_tilt);
+        v.sun_mode = std::clamp(static_cast<int>(read_float("sky", "iSunPathMode", static_cast<float>(v.sun_mode))), 0, 4);
+        v.sun_custom_angle = std::clamp(read_float("sky", "fSunCustomAngle", v.sun_custom_angle), -90.0f, 90.0f);
         v.moon_horizon = read_float("sky", "fMoonHorizon", v.moon_horizon);
+        v.cs_sizes = read_bool("sky", "bCommunityShadersSizes", v.cs_sizes);
 
         v.days = std::clamp(static_cast<int>(read_float("forecast", "iDays", static_cast<float>(v.days))), 30, 2000);
         g_values = v;
@@ -71,16 +73,18 @@ namespace es::settings
         const auto& v = g_values;
         write("general", "bForceOrder", v.force_order ? "1" : "0");
         write("general", "bDimDaylight", v.dim ? "1" : "0");
-        write("general", "fDimStrength", std::format("{:.2f}", v.dim_strength));
         write("general", "bLogLive", v.log_live ? "1" : "0");
         write("sky", "fSunRadius", std::format("{:.2f}", v.sun_radius));
         write("sky", "fMasserRadius", std::format("{:.2f}", v.masser_radius));
         write("sky", "fSecundaRadius", std::format("{:.2f}", v.secunda_radius));
         write("sky", "fSunDisc", std::format("{:.2f}", v.sun_disc));
         write("sky", "fMoonDisc", std::format("{:.2f}", v.moon_disc));
-        write("sky", "fMasserLateral", std::format("{:.2f}", v.masser_lateral));
-        write("sky", "fSecundaLateral", std::format("{:.2f}", v.secunda_lateral));
+        write("sky", "fMasserTilt", std::format("{:.2f}", v.masser_tilt));
+        write("sky", "fSecundaTilt", std::format("{:.2f}", v.secunda_tilt));
+        write("sky", "iSunPathMode", std::to_string(v.sun_mode));
+        write("sky", "fSunCustomAngle", std::format("{:.1f}", v.sun_custom_angle));
         write("sky", "fMoonHorizon", std::format("{:.1f}", v.moon_horizon));
+        write("sky", "bCommunityShadersSizes", v.cs_sizes ? "1" : "0");
         write("forecast", "iDays", std::to_string(v.days));
     }
 }

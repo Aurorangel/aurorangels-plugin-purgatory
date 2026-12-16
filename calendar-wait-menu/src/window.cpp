@@ -1,6 +1,7 @@
 #include "pch.h"
 
 #include "date.h"
+#include "eclipse.h"
 #include "events.h"
 #include "missives.h"
 #include "moons.h"
@@ -53,6 +54,9 @@ namespace cwm::window
         constexpr ImVec4 color_reminder{ 0.65f, 0.90f, 0.55f, 1.0f };
         constexpr ImVec4 color_alarm{ 1.00f, 0.60f, 0.25f, 1.0f };
         constexpr ImVec4 color_event{ 0.80f, 0.65f, 1.00f, 1.0f };
+        // day background: red = a solar eclipse, gold = a solar eclipse on a day of lunar alignment too
+        constexpr ImVec4 color_eclipse{ 0.90f, 0.22f, 0.20f, 0.32f };
+        constexpr ImVec4 color_eclipse_alignment{ 1.00f, 0.82f, 0.25f, 0.38f };
         constexpr ImVec4 color_alignment{ 0.90f, 0.45f, 0.65f, 0.22f };  // pink tint
         constexpr ImVec4 color_horizon{ 0.45f, 0.45f, 0.45f, 0.35f };    // moon below the horizon
         constexpr ImVec4 color_masser{ 0.93f, 0.83f, 0.78f, 1.0f };     // masser is a little red
@@ -334,6 +338,7 @@ namespace cwm::window
                 const auto       deadlines = show_deadlines ? missives::deadlines_on_day(index) : std::vector<missives::Deadline>{};
                 const auto       day_events = events::on_day(ui.view_year, ui.view_month, d);
                 const auto       night = moons::night(index);
+                const auto       solar = eclipse::on_day(index);  // from eclipse sky, if installed
 
                 // the box (past days can be opened to read their notes, but not waited to)
                 int pushed = 0;
@@ -352,7 +357,10 @@ namespace cwm::window
                 const ImVec2 max = ImGuiMCP::GetItemRectMax();
                 auto*        list = ImGuiMCP::GetWindowDrawList();
 
-                if (night.valid && night.alignment) {
+                if (solar) {
+                    const bool both = night.valid && night.alignment;
+                    draw::AddRectFilled(list, min, max, u32(both ? color_eclipse_alignment : color_eclipse), 4.0f, 0);
+                } else if (night.valid && night.alignment) {
                     draw::AddRectFilled(list, min, max, u32(color_alignment), 4.0f, 0);
                 }
 
@@ -395,6 +403,9 @@ namespace cwm::window
                         if (night.alignment) {
                             tip += "\nlunar alignment";
                         }
+                    }
+                    if (solar) {
+                        tip += "\n" + eclipse::describe(*solar);
                     }
                     for (const auto& event : day_events) {
                         tip += "\n" + event.name;
@@ -468,6 +479,10 @@ namespace cwm::window
             ImGuiMCP::TextColored(color_note, "%s", "blue: your notes, reminders and alarms");
             ImGuiMCP::TextColored(color_deadline, "%s", "red: a missives delivery deadline");
             ImGuiMCP::TextColored(color_event, "%s", "purple: a holiday or lore event");
+            if (eclipse::installed()) {
+                ImGuiMCP::TextColored(ImVec4{ 0.95f, 0.30f, 0.27f, 1.0f }, "%s", "red day: a solar eclipse (from eclipse sky)");
+                ImGuiMCP::TextColored(ImVec4{ 1.00f, 0.82f, 0.25f, 1.0f }, "%s", "gold day: a solar eclipse and a lunar alignment");
+            }
             ImGuiMCP::TextColored(color_target, "%s", "yellow number: today");
 
             ImGuiMCP::SeparatorText("moons");

@@ -12,6 +12,7 @@ add_skse_mod(${PROJECT_NAME} SOURCES
     src/main.cpp
     src/settings.cpp
     src/predict.cpp
+    src/sunpath.cpp
     src/sky.cpp
     src/menu.cpp
 )
