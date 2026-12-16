@@ -321,7 +321,9 @@ namespace es::sky
             }
             if (have_dirs) {
                 const auto dec = [](const Dir& a_dir) { return std::asin(std::clamp(a_dir.y, -1.0, 1.0)) * 180.0 / pi; };
-                predict::set_measured_declinations(sun_dir.z > 0.1 ? dec(sun_dir) : 999.0, dec(masser_dir), dec(secunda_dir));
+                // a hand-set sun path is tilted, so its height changes all day: only measure the sun for the vanilla path.
+                const bool measure_sun = settings::get().sun_mode <= 1 && sun_dir.z > 0.1;
+                predict::set_measured_declinations(measure_sun ? dec(sun_dir) : 999.0, dec(masser_dir), dec(secunda_dir));
             }
 
             double cover = 0.0;
