@@ -51,6 +51,7 @@ namespace es::settings
         v.force_order = read_bool("general", "bForceOrder", v.force_order);
         v.dim = read_bool("general", "bDimDaylight", v.dim);
         v.log_live = read_bool("general", "bLogLive", v.log_live);
+        v.show_moons = read_bool("general", "bShowMoons", v.show_moons);
 
         v.sun_radius = (std::max)(0.1f, read_float("sky", "fSunRadius", v.sun_radius));
         v.masser_radius = (std::max)(0.1f, read_float("sky", "fMasserRadius", v.masser_radius));
@@ -74,6 +75,7 @@ namespace es::settings
         write("general", "bForceOrder", v.force_order ? "1" : "0");
         write("general", "bDimDaylight", v.dim ? "1" : "0");
         write("general", "bLogLive", v.log_live ? "1" : "0");
+        write("general", "bShowMoons", v.show_moons ? "1" : "0");
         write("sky", "fSunRadius", std::format("{:.2f}", v.sun_radius));
         write("sky", "fMasserRadius", std::format("{:.2f}", v.masser_radius));
         write("sky", "fSecundaRadius", std::format("{:.2f}", v.secunda_radius));

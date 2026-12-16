@@ -240,6 +240,30 @@ namespace es::sky
             }
         }
 
+        // by day the game fades the moons out. while a moon is on the sun it has to show: full opacity, not culled.
+        void show_moon(RE::Moon* a_moon, const char* a_name)
+        {
+            auto* mesh = a_moon ? a_moon->moonMesh.get() : nullptr;
+            if (!mesh) {
+                return;
+            }
+            static bool logged[2] = { false, false };
+            const int   index = a_name[0] == 'm' ? 0 : 1;
+            auto*       property = mesh->GetGeometryRuntimeData().shaderProperty.get();
+            if (!logged[index]) {
+                logged[index] = true;
+                SKSE::log::info("{} while eclipsing: alpha {:.2f}, mesh culled {}, node culled {}.", a_name, property ? property->alpha : -1.0f,
+                    mesh->GetFlags().any(RE::NiAVObject::Flag::kHidden), a_moon->moonNode ? a_moon->moonNode->GetFlags().any(RE::NiAVObject::Flag::kHidden) : false);
+            }
+            if (property) {
+                property->alpha = 1.0f;
+            }
+            mesh->GetFlags().reset(RE::NiAVObject::Flag::kHidden);
+            if (a_moon->moonNode) {
+                a_moon->moonNode->GetFlags().reset(RE::NiAVObject::Flag::kHidden);
+            }
+        }
+
         // --- per update ---
         void on_update(RE::Moon* a_moon, RE::Sky* a_sky)
         {
@@ -383,6 +407,15 @@ namespace es::sky
                 if (now - last > 1s) {
                     last = now;
                     SKSE::log::info("live: masser {:.2f} deg (r {:.2f}), secunda {:.2f} deg (r {:.2f}), sun r {:.2f}, cover {:.2f}.", dm, rma, ds, rse, rs, cover);
+                }
+            }
+
+            if (s.show_moons && (dm < rs + rma + 2.0 || ds < rs + rse + 2.0)) {
+                if (dm < rs + rma + 2.0) {
+                    show_moon(a_sky->masser, "masser");
+                }
+                if (ds < rs + rse + 2.0) {
+                    show_moon(a_sky->secunda, "secunda");
                 }
             }
 

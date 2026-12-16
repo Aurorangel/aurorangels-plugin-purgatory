@@ -1,0 +1,93 @@
+--- a/src/Features/PhysicalSky.h	2026-12-16 23:38:05.892806260 +0000
++++ b/src/Features/PhysicalSky.h	2026-12-16 23:38:05.894619061 +0000
+@@ -160,6 +160,8 @@
+ 		// Off tints the disc with the weather's moon glare instead; its brightness stays derived from the light.
+ 		bool masserDiscMatchLight = true;
+ 		bool secundaDiscMatchLight = true;
++		// Solar eclipses: a moon passing over the sun dims it by the covered area of its disc.
++		bool eclipses = true;
+ 
+ 		std::map<std::string, WorldspaceInfo> worldspaceWhitelist = {
+ 			{ "Tamriel", { -14500.f } },
+@@ -241,6 +243,9 @@
+ 		void SanitizeLightning();
+ 	} settings;
+ 
++	/** @brief Fraction (0-1) of the sun's disc hidden by the moons, from the directions and radii in use. */
++	static float EclipseCover(const RE::NiPoint3& sunDir, const RE::NiPoint3& masserDir, const RE::NiPoint3& secundaDir, float sunRad, float masserRad, float secundaRad);
++
+ 	struct CbData
+ 	{
+ 		// DYNAMIC
+--- a/src/Features/PhysicalSky.cpp	2026-12-16 23:38:05.892855827 +0000
++++ b/src/Features/PhysicalSky.cpp	2026-12-16 23:38:05.894695512 +0000
+@@ -176,6 +176,7 @@
+ 	secundaDiskRad,
+ 	masserDiscMatchLight,
+ 	secundaDiscMatchLight,
++	eclipses,
+ 
+ 	worldspaceWhitelist,
+ 	groundAlbedo,
+@@ -824,6 +825,8 @@
+ 		DrawIlluminanceControl(T(TKEY("sun_illuminance"), "Solar Illuminance"), settings.sunlightColor, kSunIlluminanceSpeed);
+ 		if (auto _tt = Util::HoverTooltipWrapper())
+ 			ImGui::TextUnformatted(T(TKEY("sun_illuminance_hint"), "Illuminance on a surface perpendicular to the sun, before atmospheric extinction: 10 lux supplies 10 linear lighting units. Calibrated for Linear Lighting + PBR with Override Directional Light enabled. Directional Light Multiplier, horizon fading and shadows apply afterward."));
++		ImGui::Checkbox(T(TKEY("eclipses"), "Solar Eclipses"), &settings.eclipses);
++		Util::HoverTip(T(TKEY("eclipses_tooltip"), "Dims the sun's light by the area of its disc covered by Masser or Secunda."));
+ 		ImGui::Checkbox(T(TKEY("procedural_sun"), "Procedural Sun"), &settings.proceduralSun);
+ 		Util::HoverTip(T(TKEY("procedural_sun_tooltip"), "Draws the sun as a limb-darkened disc sized by Sun Disk Angular Radius instead of the vanilla sun texture."));
+ 		ImGui::SliderAngle(T(TKEY("sun_disk_angular_radius"), "Sun Disk Angular Radius"), &settings.sunDiskRad, 0.f, 10.f, "%.2f deg", ImGuiSliderFlags_AlwaysClamp);
+@@ -1998,6 +2001,35 @@
+ 	return true;
+ }
+ 
++// Area of the sun's disc covered by a moon's disc (both small discs on the sky), 0-1.
++static float DiscOverlapFraction(float sunRad, float moonRad, float dist)
++{
++	if (sunRad <= 0.f || dist >= sunRad + moonRad)
++		return 0.f;
++	if (dist <= std::fabs(moonRad - sunRad))
++		return moonRad >= sunRad ? 1.f : (moonRad * moonRad) / (sunRad * sunRad);
++	const float r2 = sunRad * sunRad;
++	const float m2 = moonRad * moonRad;
++	const float a = std::clamp((dist * dist + r2 - m2) / (2.f * dist * sunRad), -1.f, 1.f);
++	const float b = std::clamp((dist * dist + m2 - r2) / (2.f * dist * moonRad), -1.f, 1.f);
++	const float k = (-dist + sunRad + moonRad) * (dist + sunRad - moonRad) * (dist - sunRad + moonRad) * (dist + sunRad + moonRad);
++	const float area = r2 * std::acos(a) + m2 * std::acos(b) - 0.5f * std::sqrt(std::max(k, 0.f));
++	return std::clamp(area / (RE::NI_PI * r2), 0.f, 1.f);
++}
++
++float PhysicalSky::EclipseCover(const RE::NiPoint3& sunDir, const RE::NiPoint3& masserDir, const RE::NiPoint3& secundaDir, float sunRad, float masserRad, float secundaRad)
++{
++	const auto angle = [&](const RE::NiPoint3& moon) {
++		const float lengths = sunDir.Length() * moon.Length();
++		if (lengths <= 0.f)
++			return RE::NI_PI;
++		return std::acos(std::clamp(sunDir.Dot(moon) / lengths, -1.f, 1.f));
++	};
++	const float masser = masserDir.SqrLength() > 0.f ? DiscOverlapFraction(sunRad, masserRad, angle(masserDir)) : 0.f;
++	const float secunda = secundaDir.SqrLength() > 0.f ? DiscOverlapFraction(sunRad, secundaRad, angle(secundaDir)) : 0.f;
++	return 1.f - (1.f - masser) * (1.f - secunda);  // two moons on the sun: the overlap between them is ignored
++}
++
+ void PhysicalSky::Reset()
+ {
+ 	UpdateShaders();
+@@ -2176,6 +2208,16 @@
+ 	cbData.lightningColorIntensity.y = lightningColor.y;
+ 	cbData.lightningColorIntensity.z = lightningColor.z;
+ 
++	if (settings.eclipses) {
++		// The disc sizes used for drawing are the ones that decide the cover. The sun's light, and with it the
++		// sky scattering and the directional light taken below, falls with the part of its disc that is hidden.
++		const float cover = EclipseCover(sunDir, masserDir, secundaDir,
++			std::clamp(settings.sunDiskRad, 0.f, DirectX::XMConvertToRadians(10.f)),
++			std::clamp(settings.masserDiskRad, 0.f, DirectX::XMConvertToRadians(30.f)),
++			std::clamp(settings.secundaDiskRad, 0.f, DirectX::XMConvertToRadians(30.f)));
++		cbData.sunlightColor = cbData.sunlightColor * (1.f - cover);
++	}
++
+ 	if (settings.overrideDirLight && skySync.active) {
+ 		const float pbrCompensationMult = linearLighting.IsLinearLightingActive() ? 1.0f : RE::NI_PI;  // Colors should match PBR values when not using linear lighting
+ 		auto LightConvFn = [pbrCompensationMult](float3 color) {

@@ -51,6 +51,10 @@ namespace es::menu
                 settings::save();
             }
             ImGuiMCP::SetItemTooltip("the light of the sun goes down with the part of its disc that is covered (calculated from the area, no manual strength).");
+            if (ImGuiMCP::Checkbox("show the moons by day when eclipsing", &s.show_moons)) {
+                settings::save();
+            }
+            ImGuiMCP::SetItemTooltip("the game fades the moons out in daylight: this keeps a moon fully visible while it is on the sun.");
             if (ImGuiMCP::Checkbox("log when a moon is close to the sun", &s.log_live)) {
                 settings::save();
             }

@@ -9,6 +9,7 @@ namespace es::settings
         bool  force_order{ true };
         bool  dim{ true };
         bool  log_live{ false };
+        bool  show_moons{ true };
 
         // apparent radius (degrees) at the game's default sizes (fSunBaseSize 425, iMasserSize 90,
         // iSecundaSize 40). the game's own size settings scale these automatically.
