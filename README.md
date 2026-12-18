@@ -61,6 +61,7 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 - [powerofthree](https://www.nexusmods.com/profile/powerofthree), whose [Moons and Stars - Sky Overhaul SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/73336) source showed me how the moon phases and paths work, so calendar wait menu matches the sky.
 - [IronDusk33](https://www.nexusmods.com/skyrimspecialedition/users/5182604), author of [Missives](https://www.nexusmods.com/skyrimspecialedition/mods/17576), whose courier deadlines the calendar wait menu reads and shows.
 - [AndrealletiusVIII](https://www.nexusmods.com/skyrimspecialedition/users/5646623), author of [HearthFires - Customizable Fertile Soil](https://www.nexusmods.com/skyrimspecialedition/mods/69559), the planter part of hearthfire homestead tweaks is my skse remake of it.
+- [IcecreamAssassin](https://www.nexusmods.com/skyrimspecialedition/users/337155), author of [Legacy of the Dragonborn](https://www.nexusmods.com/skyrimspecialedition/mods/11802), whose "locate relic" power is the default entry in unlimited powers.
 - the [SKSE](https://skse.silverlock.org/) team and [meh321](https://www.nexusmods.com/skyrimspecialedition/users/2964753) ([Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/32444)), without whom none of this runs.
 
 ## license
