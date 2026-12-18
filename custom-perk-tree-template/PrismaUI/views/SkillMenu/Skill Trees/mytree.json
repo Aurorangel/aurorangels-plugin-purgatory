@@ -1,0 +1,88 @@
+{
+    "category": "Custom",
+    "color": "#FFFFFF",
+    "displayName": "My Tree",
+    "experienceFormula": {
+        "useMult": 1.0,
+        "useOffset": 0.0,
+        "improveMult": 1.0,
+        "improveOffset": 0.0,
+        "enableXPPerRank": true
+    },
+    "isVanilla": false,
+    "name": "mytree",
+    "oldLevel": "mytree.esp|D63",
+    "initialLevel": 10,
+    "nodes": [
+        {
+            "description": "root perk. the first one you buy.",
+            "id": "mytree.esp|801",
+            "links": ["mytree.esp|802", "mytree.esp|803"],
+            "name": "Root Perk",
+            "nextRanks": [],
+            "perk": "mytree.esp|801",
+            "perkCost": 1,
+            "requirements": [],
+            "x": 47.0,
+            "y": 81.0
+        },
+        {
+            "description": "left branch. needs the root and skill level 15.",
+            "id": "mytree.esp|802",
+            "links": ["mytree.esp|804"],
+            "name": "Left Branch",
+            "nextRanks": [],
+            "perk": "mytree.esp|802",
+            "perkCost": 1,
+            "requirements": [
+                { "isOr": false, "type": "perk", "value": "mytree.esp|801" },
+                { "isOr": false, "type": "level", "value": 15 }
+            ],
+            "x": 37.0,
+            "y": 67.0
+        },
+        {
+            "description": "right branch. needs the root and skill level 15. it has a second rank.",
+            "id": "mytree.esp|803",
+            "links": ["mytree.esp|804"],
+            "name": "Right Branch",
+            "nextRanks": [
+                {
+                    "description": "right branch, rank 2.",
+                    "id": "mytree.esp|805",
+                    "name": "Right Branch",
+                    "perk": "mytree.esp|805",
+                    "perkCost": 1,
+                    "requirements": [
+                        { "isOr": false, "type": "perk", "value": "mytree.esp|803" },
+                        { "isOr": false, "type": "level", "value": 40 }
+                    ]
+                }
+            ],
+            "perk": "mytree.esp|803",
+            "perkCost": 1,
+            "requirements": [
+                { "isOr": false, "type": "perk", "value": "mytree.esp|801" },
+                { "isOr": false, "type": "level", "value": 15 }
+            ],
+            "x": 57.0,
+            "y": 67.0
+        },
+        {
+            "description": "capstone. needs both branches and skill level 50.",
+            "id": "mytree.esp|804",
+            "links": [],
+            "name": "Capstone",
+            "nextRanks": [],
+            "perk": "mytree.esp|804",
+            "perkCost": 1,
+            "requirements": [
+                { "isOr": false, "type": "perk", "value": "mytree.esp|802" },
+                { "isOr": false, "type": "perk", "value": "mytree.esp|803" },
+                { "isOr": false, "type": "level", "value": 50 }
+            ],
+            "x": 47.0,
+            "y": 53.0
+        }
+    ]
+}

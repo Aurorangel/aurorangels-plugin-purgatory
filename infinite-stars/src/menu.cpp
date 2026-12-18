@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include "compat.h"
 #include "menu.h"
 #include "settings.h"
 #include "stars.h"
@@ -39,6 +40,22 @@ namespace infinitestars::menu
             toggle("the black star", "the black star keeps its soul after recharging or enchanting.",
                 settings::black_star, settings::set_black_star);
             ImGuiMCP::TextDisabled("to change the kept soul: turn the star off, spend the soul, trap the new one, turn it on.");
+
+            ImGuiMCP::SeparatorText("safety");
+            toggle("rescue destroyed stars",
+                "if another mod destroys a star (it leaves your inventory to nowhere), it is given back with its soul.",
+                settings::rescue, settings::set_rescue);
+
+            ImGuiMCP::SeparatorText("detected mods");
+            ImGuiMCP::Text("acquisitive soul gems: %s",
+                compat::asg_present() ? (compat::asg_broken() ? "found (esp flagged esl)" : "found") : "not found");
+            ImGuiMCP::Text("yastm: %s", compat::yastm_present() ? "found" : "not found");
+            if (compat::asg_broken()) {
+                ImGuiMCP::TextWrapped(
+                    "warning: the acquisitive soul gems .esp is flagged esl (light). its holder chest cannot be found, "
+                    "so it destroys the stars and soul gems it takes out of your inventory. use the original "
+                    ".esp from the mod page (not esl). rescue keeps your stars meanwhile.");
+            }
 
             ImGuiMCP::SeparatorText("other");
             toggle("notification", "shows \"<star> keeps its soul.\" in the top-left corner after a refill.",

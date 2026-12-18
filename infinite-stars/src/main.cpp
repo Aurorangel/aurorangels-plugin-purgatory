@@ -19,6 +19,9 @@
 //  - azura's star and the black star keep their soul after you use them to recharge a weapon
 //    or enchant an item. normal soul gems are not touched.
 //  - works with yastm's star forms (found automatically through their "linked to" field).
+//  - works with acquisitive soul gems multithreaded. if another mod destroys a star, it is given
+//    back with its soul (rescue).
+//  - yastm and asgm are detected at runtime and shown in the menu and in the log.
 //  - skse menu framework page: turn each star on/off, notification and verbose log
 //    (saved automatically in infinitestars.ini, and they work right away).
 //
@@ -26,6 +29,7 @@
 
 #include "pch.h"
 
+#include "compat.h"
 #include "menu.h"
 #include "settings.h"
 #include "stars.h"
@@ -43,6 +47,7 @@ namespace
 
         case SKSE::MessagingInterface::kDataLoaded:
             // the game finished loading the plugins (.esp/.esm). forms can be looked up now.
+            infinitestars::compat::detect();
             infinitestars::stars::find_stars();
             infinitestars::stars::register_events();
             break;

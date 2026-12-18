@@ -17,4 +17,7 @@ namespace infinitestars::stars
 
     // asks for a check on the next frame (used after a setting changes in the menu).
     void request_check();
+
+    // same, after a delay (ms). used to wait for another mod to finish moving a star.
+    void request_check_in(int a_ms);
 }

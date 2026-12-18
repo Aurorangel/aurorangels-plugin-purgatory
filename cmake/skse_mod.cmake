@@ -40,6 +40,10 @@ function(add_skse_mod TARGET)
     # the skse menu framework header uses <codecvt>, which is deprecated since c++17.
     target_compile_definitions(${TARGET} PRIVATE _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS)
 
+    # windows.h defines min() and max() macros that break std::min, std::max and
+    # std::numeric_limits<...>::max(). NOMINMAX turns them off for every mod.
+    target_compile_definitions(${TARGET} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+
     # shared headers (skse menu framework). a copy inside the mod's own src/ wins if it exists.
     target_include_directories(${TARGET} PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../shared/include")
 

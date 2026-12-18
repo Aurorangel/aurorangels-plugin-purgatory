@@ -8,11 +8,22 @@
 //      enchant), so we put the same soul back.
 //   4. refills only happen when no item menu is open (inventory, enchanting, container, barter,
 //      gift, favorites), so we never touch an item list the game ui is showing.
+//   5. a star is only touched after it has stayed in the same state for a short while (400 ms,
+//      1.5 s with acquisitive soul gems). other mods move stars around for a moment while they
+//      trap a soul, and we must not act in the middle of that.
+//   6. rescue: if a star leaves the player's inventory and goes to nowhere (it is destroyed, e.g. by
+//      a broken acquisitive soul gems install), it is given back with the soul it held.
 
 #include "pch.h"
 
 #include "stars.h"
+#include "compat.h"
 #include "settings.h"
+
+#include <chrono>
+#include <optional>
+#include <thread>
+#include <unordered_map>
 
 #include <RE/S/SendHUDMessage.h>  // notifications (replaces DebugNotification in commonlib v20)
 
@@ -36,19 +47,29 @@ namespace infinitestars::stars
             RE::TESSoulGem*                     last_form{ nullptr };  // form that held the soul last time we looked
             RE::SOUL_LEVEL                      last_level{ RE::SOUL_LEVEL::kNone };
 
+            // when the current "empty" / "gone" state was first seen (for the settle time).
+            std::optional<std::chrono::steady_clock::time_point> empty_since;
+            std::optional<std::chrono::steady_clock::time_point> absent_since;
+
             void forget()
             {
                 last_form = nullptr;
                 last_level = RE::SOUL_LEVEL::kNone;
+                empty_since.reset();
+                absent_since.reset();
             }
         };
 
-        std::vector<star_family>       g_families;
-        std::unordered_set<RE::FormID> g_member_ids;  // read-only after data load; safe from any thread
+        constexpr std::size_t max_families = 4;
+
+        std::vector<star_family>                    g_families;
+        std::unordered_map<RE::FormID, std::size_t> g_member_family;  // form id -> index in g_families; read-only after data load
+        std::array<std::atomic_bool, max_families>  g_destroyed{};     // a star of this family was destroyed (set by the event)
 
         std::atomic_bool g_game_ready{ false };
         std::atomic_bool g_task_pending{ false };
         std::atomic_bool g_self_change{ false };
+        std::atomic_bool g_timer_pending{ false };
 
         // while we add/remove items ourselves, our own inventory events are ignored.
         struct self_change_guard
@@ -79,8 +100,9 @@ namespace infinitestars::stars
                 }
             }
 
+            const auto index = g_families.size();
             for (auto gem : family.members) {
-                g_member_ids.insert(gem->GetFormID());
+                g_member_family[gem->GetFormID()] = index;
                 SKSE::log::info("  [{}] form {:08X} '{}', built-in soul {}.", base->GetName(), gem->GetFormID(),
                     gem->GetName(), to_int(gem->GetContainedSoul()));
             }
@@ -235,6 +257,48 @@ namespace infinitestars::stars
             return false;
         }
 
+        // gives the player one star with the soul in it (used by the rescue). returns how, or nullptr.
+        const char* give_star(RE::PlayerCharacter* a_player, star_family& a_family, RE::SOUL_LEVEL a_level)
+        {
+            if (a_level == RE::SOUL_LEVEL::kNone) {
+                a_player->AddObjectToContainer(a_family.base, nullptr, 1, nullptr);
+                a_family.last_form = a_family.base;
+                return "star given back (it was empty)";
+            }
+            if (auto baked = find_baked_form(a_family, a_level)) {
+                a_player->AddObjectToContainer(baked, nullptr, 1, nullptr);
+                a_family.last_form = baked;
+                return "star given back (form with the soul built in)";
+            }
+            if (auto x_list = new_extra_data_list()) {
+                x_list->Add(new RE::ExtraSoul(a_level));
+                a_player->AddObjectToContainer(a_family.base, x_list, 1, nullptr);
+                a_family.last_form = a_family.base;
+                return "star given back with its soul";
+            }
+            return nullptr;
+        }
+
+        void notify_player(const star_family& a_family, std::string_view a_text)
+        {
+            if (settings::notify()) {
+                const auto text = std::format("{} {}", a_family.base->GetName(), a_text);
+                RE::SendHUDMessage::ShowHUDMessage(text.c_str());  // top-left notification
+            }
+        }
+
+        // after we touch the inventory: the player must still have the star. if not, put it back.
+        void verify_star(RE::PlayerCharacter* a_player, star_family& a_family, RE::SOUL_LEVEL a_level)
+        {
+            const auto check = scan(a_player, a_family);
+            if (check.filled_form || check.empty_form) {
+                return;
+            }
+            SKSE::log::error("'{}' is missing after we changed the inventory. giving it back.", a_family.base->GetName());
+            self_change_guard guard;
+            give_star(a_player, a_family, a_level);
+        }
+
         void refill(RE::PlayerCharacter* a_player, star_family& a_family, RE::TESSoulGem* a_empty_form)
         {
             const auto  level = a_family.last_level;
@@ -245,14 +309,17 @@ namespace infinitestars::stars
 
                 if (auto baked = find_baked_form(a_family, level)) {
                     // yastm style: swap the empty star for the form that has this soul built in.
-                    a_player->RemoveItem(a_empty_form, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+                    // the new form is added first and the empty one removed after, so the player
+                    // never ends up without the star.
                     a_player->AddObjectToContainer(baked, nullptr, 1, nullptr);
+                    a_player->RemoveItem(a_empty_form, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
                     a_family.last_form = baked;
                     how = "swapped to the form with the soul built in";
                 } else if (set_soul_in_place(a_player, a_empty_form, level)) {
                     a_family.last_form = a_empty_form;
                     how = "soul set in place";
                 } else if (auto x_list = new_extra_data_list()) {
+                    // last resort: the star has no extra data to edit. take it out and put it back with the soul.
                     x_list->Add(new RE::ExtraSoul(level));
                     a_player->RemoveItem(a_empty_form, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
                     a_player->AddObjectToContainer(a_empty_form, x_list, 1, nullptr);
@@ -265,11 +332,25 @@ namespace infinitestars::stars
             }
 
             SKSE::log::info("refilled '{}' with soul level {} ({}).", a_family.base->GetName(), to_int(level), how);
+            verify_star(a_player, a_family, level);
+            notify_player(a_family, "keeps its soul.");
+        }
 
-            if (settings::notify()) {
-                const auto text = std::format("{} keeps its soul.", a_family.base->GetName());
-                RE::SendHUDMessage::ShowHUDMessage(text.c_str());  // top-left notification
+        void rescue(RE::PlayerCharacter* a_player, star_family& a_family)
+        {
+            const auto level = a_family.last_level;
+            const char* how = nullptr;
+            {
+                self_change_guard guard;
+                how = give_star(a_player, a_family, level);
             }
+            if (!how) {
+                SKSE::log::error("could not give back '{}'.", a_family.base->GetName());
+                return;
+            }
+            SKSE::log::warn("'{}' was destroyed (it left the inventory to nowhere). {}, soul level {}.",
+                a_family.base->GetName(), how, to_int(level));
+            notify_player(a_family, "was destroyed by another mod and was given back.");
         }
 
         // ------------------------------------------------------------------
@@ -285,14 +366,38 @@ namespace infinitestars::stars
                 return;
             }
 
-            const bool can_refill = !item_menu_open();
+            using clock = std::chrono::steady_clock;
+            const auto now = clock::now();
+            const auto settle = std::chrono::milliseconds(compat::settle_ms());
+
+            const bool can_touch = !item_menu_open();
             const bool verbose = settings::verbose_log();
 
-            for (auto& family : g_families) {
+            // true when the family has to wait; also remembers the shortest wait to check again.
+            std::optional<std::chrono::milliseconds> next_check;
+            auto settled = [&](std::optional<clock::time_point>& a_since) {
+                if (!a_since) {
+                    a_since = now;
+                }
+                const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - *a_since);
+                if (elapsed >= settle) {
+                    return true;
+                }
+                const auto left = settle - elapsed;
+                if (!next_check || left < *next_check) {
+                    next_check = left;
+                }
+                return false;
+            };
+
+            for (std::size_t i = 0; i < g_families.size(); ++i) {
+                auto& family = g_families[i];
+
                 if (!family.enabled()) {
                     // turned off: drop what we knew. when it is turned on again, the soul it holds
                     // at that moment is the one that will be kept.
                     family.forget();
+                    g_destroyed[i] = false;
                     continue;
                 }
 
@@ -305,27 +410,53 @@ namespace infinitestars::stars
                     }
                     family.last_form = result.filled_form;
                     family.last_level = result.filled_level;
+                    family.empty_since.reset();
+                    family.absent_since.reset();
+                    g_destroyed[i] = false;
                     continue;
                 }
 
-                if (!result.empty_form) {
-                    // the star is no longer in the inventory (sold, dropped, stored...). never create one.
-                    if (verbose && family.last_level != RE::SOUL_LEVEL::kNone) {
-                        SKSE::log::info("'{}' left the inventory, forgetting its soul.", family.base->GetName());
+                if (result.empty_form) {
+                    // the star is in the inventory and empty. if it held a soul before, that soul was spent.
+                    family.absent_since.reset();
+                    g_destroyed[i] = false;
+
+                    if (family.last_level == RE::SOUL_LEVEL::kNone || !can_touch) {
+                        // never filled yet (the player has to trap a soul once), or a menu is open: wait.
+                        family.empty_since.reset();
+                        continue;
                     }
-                    family.forget();
+                    if (settled(family.empty_since)) {
+                        family.empty_since.reset();
+                        refill(player, family, result.empty_form);
+                    }
                     continue;
                 }
 
-                // the star is in the inventory and empty. if it held a soul before, that soul was spent.
-                if (family.last_level == RE::SOUL_LEVEL::kNone) {
-                    continue;  // never filled yet: the player has to trap a soul once
-                }
-                if (!can_refill) {
-                    continue;  // wait until the item menu closes
+                // the star is not in the inventory.
+                family.empty_since.reset();
+
+                if (g_destroyed[i] && settings::rescue()) {
+                    // it did not go to a container or to the ground: it was destroyed. wait a moment
+                    // (in case another mod is about to return it), then give it back.
+                    if (can_touch && settled(family.absent_since)) {
+                        family.absent_since.reset();
+                        g_destroyed[i] = false;
+                        rescue(player, family);
+                    }
+                    continue;
                 }
 
-                refill(player, family, result.empty_form);
+                // sold, dropped, stored... never create one.
+                if (verbose && family.last_level != RE::SOUL_LEVEL::kNone) {
+                    SKSE::log::info("'{}' left the inventory, forgetting its soul.", family.base->GetName());
+                }
+                family.forget();
+                g_destroyed[i] = false;
+            }
+
+            if (next_check) {
+                request_check_in(static_cast<int>(next_check->count()) + 30);
             }
         }
 
@@ -346,11 +477,23 @@ namespace infinitestars::stars
             RE::BSEventNotifyControl ProcessEvent(const RE::TESContainerChangedEvent* a_event,
                 RE::BSTEventSource<RE::TESContainerChangedEvent>*) override
             {
-                if (a_event && !g_self_change &&
-                    (a_event->oldContainer == player_id || a_event->newContainer == player_id) &&
-                    g_member_ids.contains(a_event->baseObj)) {
-                    request_check();
+                if (!a_event || g_self_change) {
+                    return RE::BSEventNotifyControl::kContinue;
                 }
+                const bool from_player = a_event->oldContainer == player_id;
+                if (!from_player && a_event->newContainer != player_id) {
+                    return RE::BSEventNotifyControl::kContinue;
+                }
+                const auto it = g_member_family.find(a_event->baseObj);
+                if (it == g_member_family.end()) {
+                    return RE::BSEventNotifyControl::kContinue;
+                }
+
+                // left the player, and did not go to any container or to the ground: destroyed.
+                if (from_player && a_event->newContainer == 0 && !a_event->reference) {
+                    g_destroyed[it->second] = true;
+                }
+                request_check();
                 return RE::BSEventNotifyControl::kContinue;
             }
 
@@ -373,7 +516,7 @@ namespace infinitestars::stars
     void find_stars()
     {
         g_families.clear();
-        g_member_ids.clear();
+        g_member_family.clear();
 
         // both stars are always found, so they can be turned on and off in the menu during play.
         add_family(azuras_star_id, settings::azuras_star);
@@ -400,15 +543,17 @@ namespace infinitestars::stars
     void on_pre_load_game()
     {
         g_game_ready = false;
-        for (auto& family : g_families) {
-            family.forget();
+        for (std::size_t i = 0; i < g_families.size(); ++i) {
+            g_families[i].forget();
+            g_destroyed[i] = false;
         }
     }
 
     void on_game_loaded()
     {
-        for (auto& family : g_families) {
-            family.forget();
+        for (std::size_t i = 0; i < g_families.size(); ++i) {
+            g_families[i].forget();
+            g_destroyed[i] = false;
         }
         g_game_ready = true;
         request_check();  // only remembers the souls: an empty star on load is left alone
@@ -426,5 +571,20 @@ namespace infinitestars::stars
             g_task_pending = false;
             reconcile();
         });
+    }
+
+    void request_check_in(int a_ms)
+    {
+        if (!g_game_ready || g_families.empty()) {
+            return;
+        }
+        if (g_timer_pending.exchange(true)) {
+            return;  // a timer is already running
+        }
+        std::thread([a_ms] {
+            std::this_thread::sleep_for(std::chrono::milliseconds(a_ms));
+            g_timer_pending = false;
+            request_check();
+        }).detach();
     }
 }
