@@ -45,6 +45,7 @@ namespace
             break;
         case SKSE::MessagingInterface::kPreLoadGame:
             g_ready = false;
+            am::tree::reset();
             break;
         case SKSE::MessagingInterface::kPostLoadGame:
         case SKSE::MessagingInterface::kNewGame:

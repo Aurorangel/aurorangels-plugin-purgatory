@@ -15,6 +15,9 @@ namespace am::tree
     // the fraction becomes the xp bar. runs from the update loop, not every frame.
     void sync_level();
 
+    // forget the last level sent, so the next sync sets it again (call on every game load).
+    void reset();
+
     // current tree level (whole), used by the 1%-per-level perk.
     int level();
 }

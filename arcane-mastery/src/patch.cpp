@@ -20,7 +20,10 @@ namespace am::patch
         std::unordered_map<RE::BGSProjectile*, RE::SOUND_LEVEL> g_proj_sound;
         std::unordered_map<RE::EffectSetting*, RE::SOUND_LEVEL> g_fx_sound;
 
+        std::unordered_map<RE::Effect*, std::uint32_t>        g_bound_duration;
+
         int  g_area_rank = 0;
+        bool g_perm = false;
         bool g_fast = false;
         bool g_silent = false;
         bool g_first = true;
@@ -42,6 +45,27 @@ namespace am::patch
                     const auto it = g_area.try_emplace(effect, effect->effectItem.area).first;
                     effect->effectItem.area = static_cast<std::uint32_t>(
                         std::lround(static_cast<float>(it->second) * area_mult[a_rank]));
+                }
+            }
+        }
+
+        // unbroken summons: bound weapon spells get a huge duration while the perk is owned, so the
+        // spell and the active effects menu show it as practically endless. the effect is held and
+        // dispelled on sheath in effects.cpp.
+        void apply_bound_duration(bool a_perm)
+        {
+            const auto handler = RE::TESDataHandler::GetSingleton();
+            for (const auto spell : handler->GetFormArray<RE::SpellItem>()) {
+                if (!spell) {
+                    continue;
+                }
+                for (const auto effect : spell->effects) {
+                    if (!effect || !effect->baseEffect ||
+                        effect->baseEffect->GetArchetype() != RE::EffectArchetypes::ArchetypeID::kBoundWeapon) {
+                        continue;
+                    }
+                    const auto it = g_bound_duration.try_emplace(effect, effect->effectItem.duration).first;
+                    effect->effectItem.duration = a_perm ? 86400u : it->second;
                 }
             }
         }
@@ -97,6 +121,12 @@ namespace am::patch
         if (g_first || area != g_area_rank) {
             apply_area(area);
             g_area_rank = area;
+        }
+        const bool perm = tree::has_perk(conj_perm);
+        if (g_first || perm != g_perm) {
+            apply_bound_duration(perm);
+            g_perm = perm;
+            SKSE::log::info("unbroken summons {}", perm ? "on" : "off");
         }
         if (g_first || fast != g_fast) {
             apply_charge(fast);

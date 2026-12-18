@@ -235,20 +235,35 @@ namespace am::effects
 
         // ---------- per frame-ish work ----------
 
+        // while a bound weapon is drawn its timer is held at 0. when the player sheathes, the bound
+        // effect is dispelled. a short grace avoids dispelling right after the cast, before the weapon is drawn.
+        int g_sheathed_ticks = 0;
+
         void hold_bound_weapons()
         {
             const auto player = RE::PlayerCharacter::GetSingleton();
-            if (!player || !tree::has_perk(conj_perm) || !player->AsActorState()->IsWeaponDrawn()) {
-                return;   // sheathed: the effect runs out normally
+            if (!player || !tree::has_perk(conj_perm)) {
+                g_sheathed_ticks = 0;
+                return;
             }
+            const bool drawn = player->AsActorState()->IsWeaponDrawn();
+            g_sheathed_ticks = drawn ? 0 : g_sheathed_ticks + 1;
+
             const auto list = player->AsMagicTarget()->GetActiveEffectList();
             if (!list) {
                 return;
             }
             for (const auto effect : *list) {
                 const auto base = effect ? effect->GetBaseObject() : nullptr;
-                if (base && base->GetArchetype() == A::kBoundWeapon) {
+                if (!base || base->GetArchetype() != A::kBoundWeapon) {
+                    continue;
+                }
+                if (drawn) {
                     effect->elapsedSeconds = 0.0f;
+                } else if (g_sheathed_ticks >= 4 && effect->elapsedSeconds > 2.0f) {   // about 1 second sheathed
+                    effect->Dispel(true);
+                } else {
+                    effect->elapsedSeconds = std::min(effect->elapsedSeconds, 1.0f);   // keep it alive during the grace
                 }
             }
         }
