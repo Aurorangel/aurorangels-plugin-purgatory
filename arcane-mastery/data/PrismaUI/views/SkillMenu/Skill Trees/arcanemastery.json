@@ -1,0 +1,1055 @@
+{
+    "category": "Custom",
+    "color": "#FFFFFF",
+    "displayName": "Arcane Mastery",
+    "experienceFormula": {
+        "useMult": 1.0,
+        "useOffset": 0.0,
+        "improveMult": 1.0,
+        "improveOffset": 0.0,
+        "enableXPPerRank": true
+    },
+    "isVanilla": false,
+    "name": "arcanemastery",
+    "oldLevel": "arcanemastery.esp|8F0",
+    "initialLevel": 1,
+    "nodes": [
+        {
+            "description": "spell damage and bound weapon damage +25%; alteration, restoration and illusion spells +25% stronger.",
+            "id": "arcanemastery.esp|801",
+            "links": [
+                "arcanemastery.esp|810",
+                "arcanemastery.esp|820",
+                "arcanemastery.esp|830",
+                "arcanemastery.esp|840",
+                "arcanemastery.esp|850"
+            ],
+            "name": "Arcane Mastery",
+            "nextRanks": [
+                {
+                    "description": "...+50%.",
+                    "id": "arcanemastery.esp|802",
+                    "name": "Arcane Mastery",
+                    "perk": "arcanemastery.esp|802",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|801"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 50
+                        }
+                    ]
+                },
+                {
+                    "description": "...+75%.",
+                    "id": "arcanemastery.esp|803",
+                    "name": "Arcane Mastery",
+                    "perk": "arcanemastery.esp|803",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|802"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 75
+                        }
+                    ]
+                },
+                {
+                    "description": "...+100%.",
+                    "id": "arcanemastery.esp|804",
+                    "name": "Arcane Mastery",
+                    "perk": "arcanemastery.esp|804",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|803"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 100
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|801",
+            "perkCost": 1,
+            "requirements": [],
+            "x": 50,
+            "y": 88
+        },
+        {
+            "description": "bound weapons deal +1% damage for each level of this tree, no cap.",
+            "id": "arcanemastery.esp|810",
+            "links": [
+                "arcanemastery.esp|811"
+            ],
+            "name": "Bound Fury",
+            "nextRanks": [],
+            "perk": "arcanemastery.esp|810",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|801"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 15
+                }
+            ],
+            "x": 10,
+            "y": 70
+        },
+        {
+            "description": "each hit with a bound weapon restores 2% of your total health, magicka and stamina.",
+            "id": "arcanemastery.esp|811",
+            "links": [
+                "arcanemastery.esp|812"
+            ],
+            "name": "Soul Tithe",
+            "nextRanks": [],
+            "perk": "arcanemastery.esp|811",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|810"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 30
+                }
+            ],
+            "x": 10,
+            "y": 58
+        },
+        {
+            "description": "bound weapons ignore 33% of armor.",
+            "id": "arcanemastery.esp|812",
+            "links": [
+                "arcanemastery.esp|815"
+            ],
+            "name": "Edge Beyond Armor",
+            "nextRanks": [
+                {
+                    "description": "bound weapons ignore 66% of armor.",
+                    "id": "arcanemastery.esp|813",
+                    "name": "Edge Beyond Armor",
+                    "perk": "arcanemastery.esp|813",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|812"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 60
+                        }
+                    ]
+                },
+                {
+                    "description": "bound weapons ignore 100% of armor.",
+                    "id": "arcanemastery.esp|814",
+                    "name": "Edge Beyond Armor",
+                    "perk": "arcanemastery.esp|814",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|813"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 80
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|812",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|811"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 40
+                }
+            ],
+            "x": 10,
+            "y": 46
+        },
+        {
+            "description": "bound weapons stay in your hand until you sheathe them.",
+            "id": "arcanemastery.esp|815",
+            "links": [],
+            "name": "Unbroken Summons",
+            "nextRanks": [],
+            "perk": "arcanemastery.esp|815",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|814"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 90
+                }
+            ],
+            "x": 10,
+            "y": 34
+        },
+        {
+            "description": "damage enchantments deal 33% more damage.",
+            "id": "arcanemastery.esp|820",
+            "links": [
+                "arcanemastery.esp|823"
+            ],
+            "name": "Charged Edge",
+            "nextRanks": [
+                {
+                    "description": "damage enchantments deal 66% more damage.",
+                    "id": "arcanemastery.esp|821",
+                    "name": "Charged Edge",
+                    "perk": "arcanemastery.esp|821",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|820"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 50
+                        }
+                    ]
+                },
+                {
+                    "description": "damage enchantments deal 100% more damage.",
+                    "id": "arcanemastery.esp|822",
+                    "name": "Charged Edge",
+                    "perk": "arcanemastery.esp|822",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|821"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 75
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|820",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|801"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 25
+                }
+            ],
+            "x": 30,
+            "y": 74
+        },
+        {
+            "description": "fire deals 33% more damage and halts natural healing longer. frost drains 33% more stamina. shock drains 33% more magicka.",
+            "id": "arcanemastery.esp|823",
+            "links": [
+                "arcanemastery.esp|826"
+            ],
+            "name": "Elemental Ruin",
+            "nextRanks": [
+                {
+                    "description": "fire/frost/shock effects 66% stronger.",
+                    "id": "arcanemastery.esp|824",
+                    "name": "Elemental Ruin",
+                    "perk": "arcanemastery.esp|824",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|823"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 60
+                        }
+                    ]
+                },
+                {
+                    "description": "fire/frost/shock effects 100% stronger.",
+                    "id": "arcanemastery.esp|825",
+                    "name": "Elemental Ruin",
+                    "perk": "arcanemastery.esp|825",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|824"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 80
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|823",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|822"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 40
+                }
+            ],
+            "x": 30,
+            "y": 60
+        },
+        {
+            "description": "all other damage spells deal 33% more damage.",
+            "id": "arcanemastery.esp|826",
+            "links": [],
+            "name": "Raw Ruin",
+            "nextRanks": [
+                {
+                    "description": "all other damage spells deal 66% more damage.",
+                    "id": "arcanemastery.esp|827",
+                    "name": "Raw Ruin",
+                    "perk": "arcanemastery.esp|827",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|826"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 70
+                        }
+                    ]
+                },
+                {
+                    "description": "all other damage spells deal 100% more damage.",
+                    "id": "arcanemastery.esp|828",
+                    "name": "Raw Ruin",
+                    "perk": "arcanemastery.esp|828",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|827"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 90
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|826",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|825"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 50
+                }
+            ],
+            "x": 30,
+            "y": 46
+        },
+        {
+            "description": "illusion spells affect targets up to 2x your level.",
+            "id": "arcanemastery.esp|830",
+            "links": [
+                "arcanemastery.esp|833"
+            ],
+            "name": "Dominating Mind",
+            "nextRanks": [
+                {
+                    "description": "illusion spells affect targets up to 3x your level.",
+                    "id": "arcanemastery.esp|831",
+                    "name": "Dominating Mind",
+                    "perk": "arcanemastery.esp|831",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|830"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 50
+                        }
+                    ]
+                },
+                {
+                    "description": "illusion spells affect targets up to 5x your level.",
+                    "id": "arcanemastery.esp|832",
+                    "name": "Dominating Mind",
+                    "perk": "arcanemastery.esp|832",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|831"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 75
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|830",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|801"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 25
+                }
+            ],
+            "x": 50,
+            "y": 74
+        },
+        {
+            "description": "illusion area is 2x larger.",
+            "id": "arcanemastery.esp|833",
+            "links": [
+                "arcanemastery.esp|836"
+            ],
+            "name": "Widening Veil",
+            "nextRanks": [
+                {
+                    "description": "illusion area is 3x larger.",
+                    "id": "arcanemastery.esp|834",
+                    "name": "Widening Veil",
+                    "perk": "arcanemastery.esp|834",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|833"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 60
+                        }
+                    ]
+                },
+                {
+                    "description": "illusion area is 5x larger.",
+                    "id": "arcanemastery.esp|835",
+                    "name": "Widening Veil",
+                    "perk": "arcanemastery.esp|835",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|834"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 80
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|833",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|832"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 40
+                }
+            ],
+            "x": 50,
+            "y": 60
+        },
+        {
+            "description": "you are 100% silent to detection: shouts, spells, attacks, arrows and movement make no noise for enemies. you still sound normal.",
+            "id": "arcanemastery.esp|836",
+            "links": [],
+            "name": "Hushed Soul",
+            "nextRanks": [],
+            "perk": "arcanemastery.esp|836",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|835"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 90
+                }
+            ],
+            "x": 50,
+            "y": 46
+        },
+        {
+            "description": "mage armor effect is 2x stronger.",
+            "id": "arcanemastery.esp|840",
+            "links": [
+                "arcanemastery.esp|843"
+            ],
+            "name": "Living Ward",
+            "nextRanks": [
+                {
+                    "description": "mage armor effect is 3x stronger.",
+                    "id": "arcanemastery.esp|841",
+                    "name": "Living Ward",
+                    "perk": "arcanemastery.esp|841",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|840"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 50
+                        }
+                    ]
+                },
+                {
+                    "description": "mage armor effect is 5x stronger.",
+                    "id": "arcanemastery.esp|842",
+                    "name": "Living Ward",
+                    "perk": "arcanemastery.esp|842",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|841"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 75
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|840",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|801"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 25
+                }
+            ],
+            "x": 70,
+            "y": 74
+        },
+        {
+            "description": "detect spells reach 2x farther.",
+            "id": "arcanemastery.esp|843",
+            "links": [
+                "arcanemastery.esp|846"
+            ],
+            "name": "Far Senses",
+            "nextRanks": [
+                {
+                    "description": "detect spells reach 3x farther.",
+                    "id": "arcanemastery.esp|844",
+                    "name": "Far Senses",
+                    "perk": "arcanemastery.esp|844",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|843"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 60
+                        }
+                    ]
+                },
+                {
+                    "description": "detect spells reach 5x farther.",
+                    "id": "arcanemastery.esp|845",
+                    "name": "Far Senses",
+                    "perk": "arcanemastery.esp|845",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|844"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 80
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|843",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|842"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 40
+                }
+            ],
+            "x": 70,
+            "y": 60
+        },
+        {
+            "description": "alteration effects work on targets up to 2x your level.",
+            "id": "arcanemastery.esp|846",
+            "links": [],
+            "name": "Bending Will",
+            "nextRanks": [
+                {
+                    "description": "alteration effects work on targets up to 3x your level.",
+                    "id": "arcanemastery.esp|847",
+                    "name": "Bending Will",
+                    "perk": "arcanemastery.esp|847",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|846"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 70
+                        }
+                    ]
+                },
+                {
+                    "description": "alteration effects work on targets up to 5x your level.",
+                    "id": "arcanemastery.esp|848",
+                    "name": "Bending Will",
+                    "perk": "arcanemastery.esp|848",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|847"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 90
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|846",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|845"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 50
+                }
+            ],
+            "x": 70,
+            "y": 46
+        },
+        {
+            "description": "restoration effects (such as damage to undead) and matching enchantments are 33% stronger.",
+            "id": "arcanemastery.esp|850",
+            "links": [
+                "arcanemastery.esp|853"
+            ],
+            "name": "Radiant Wrath",
+            "nextRanks": [
+                {
+                    "description": "66% stronger.",
+                    "id": "arcanemastery.esp|851",
+                    "name": "Radiant Wrath",
+                    "perk": "arcanemastery.esp|851",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|850"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 50
+                        }
+                    ]
+                },
+                {
+                    "description": "100% stronger.",
+                    "id": "arcanemastery.esp|852",
+                    "name": "Radiant Wrath",
+                    "perk": "arcanemastery.esp|852",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|851"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 75
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|850",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|801"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 25
+                }
+            ],
+            "x": 90,
+            "y": 74
+        },
+        {
+            "description": "healing effects (including siphon and absorb enchantments) heal 33% more.",
+            "id": "arcanemastery.esp|853",
+            "links": [
+                "arcanemastery.esp|856"
+            ],
+            "name": "Deep Mending",
+            "nextRanks": [
+                {
+                    "description": "66% more.",
+                    "id": "arcanemastery.esp|854",
+                    "name": "Deep Mending",
+                    "perk": "arcanemastery.esp|854",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|853"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 60
+                        }
+                    ]
+                },
+                {
+                    "description": "100% more.",
+                    "id": "arcanemastery.esp|855",
+                    "name": "Deep Mending",
+                    "perk": "arcanemastery.esp|855",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|854"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 80
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|853",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|852"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 40
+                }
+            ],
+            "x": 90,
+            "y": 60
+        },
+        {
+            "description": "restoration effects work on targets up to 2x your level.",
+            "id": "arcanemastery.esp|856",
+            "links": [],
+            "name": "Sacred Reach",
+            "nextRanks": [
+                {
+                    "description": "up to 3x your level.",
+                    "id": "arcanemastery.esp|857",
+                    "name": "Sacred Reach",
+                    "perk": "arcanemastery.esp|857",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|856"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 70
+                        }
+                    ]
+                },
+                {
+                    "description": "up to 5x your level.",
+                    "id": "arcanemastery.esp|858",
+                    "name": "Sacred Reach",
+                    "perk": "arcanemastery.esp|858",
+                    "perkCost": 1,
+                    "requirements": [
+                        {
+                            "isOr": false,
+                            "type": "perk",
+                            "value": "arcanemastery.esp|857"
+                        },
+                        {
+                            "isOr": false,
+                            "type": "level",
+                            "value": 90
+                        }
+                    ]
+                }
+            ],
+            "perk": "arcanemastery.esp|856",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|855"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 50
+                }
+            ],
+            "x": 90,
+            "y": 46
+        },
+        {
+            "description": "spell cast and channel time is halved. needs every other perk at max rank.",
+            "id": "arcanemastery.esp|860",
+            "links": [],
+            "name": "Quickened Casting",
+            "nextRanks": [],
+            "perk": "arcanemastery.esp|860",
+            "perkCost": 1,
+            "requirements": [
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|804"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|815"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|811"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|810"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|814"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|822"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|825"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|828"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|832"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|835"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|836"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|842"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|845"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|848"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|852"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|855"
+                },
+                {
+                    "isOr": false,
+                    "type": "perk",
+                    "value": "arcanemastery.esp|858"
+                },
+                {
+                    "isOr": false,
+                    "type": "level",
+                    "value": 100
+                }
+            ],
+            "x": 50,
+            "y": 20
+        }
+    ]
+}
