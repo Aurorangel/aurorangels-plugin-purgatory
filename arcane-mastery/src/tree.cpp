@@ -4,9 +4,10 @@
 #include "pch.h"
 
 #include <algorithm>
-#include <format>
+#include <unordered_map>
 
 #include "nsm.h"
+#include "perks.h"
 #include "tree.h"
 
 namespace am::tree
@@ -21,24 +22,40 @@ namespace am::tree
         int             g_last_whole = -1;   // last level sent to nsm; reset on load
     }
 
-    bool has_perk(std::uint32_t a_local_id)
+    // owned perks are read once per refresh() and reused by every has_perk() call. the game is only
+    // asked from refresh(), and the perk forms are looked up once and kept.
+    namespace
+    {
+        std::unordered_map<std::uint32_t, RE::BGSPerk*> g_forms;
+        std::unordered_map<std::uint32_t, bool>         g_owned;
+
+        RE::BGSPerk* find_perk(std::uint32_t a_local_id)
+        {
+            if (const auto it = g_forms.find(a_local_id); it != g_forms.end()) {
+                return it->second;
+            }
+            const auto handler = RE::TESDataHandler::GetSingleton();
+            const auto perk = handler ? handler->LookupForm<RE::BGSPerk>(a_local_id, esp_name) : nullptr;
+            if (perk) {
+                g_forms[a_local_id] = perk;   // cache only when found
+            }
+            return perk;
+        }
+    }
+
+    void refresh_perks()
     {
         const auto player = RE::PlayerCharacter::GetSingleton();
-        const auto handler = RE::TESDataHandler::GetSingleton();
-        if (!player || !handler) {
-            return false;
+        for (const auto id : am::id::all_perks) {
+            const auto perk = player ? find_perk(id) : nullptr;
+            g_owned[id] = perk && player->HasPerk(perk);
         }
-        const auto perk = handler->LookupForm<RE::BGSPerk>(a_local_id, esp_name);
-        if (perk && player->HasPerk(perk)) {
-            return true;
-        }
-        // fallback: nsm keeps its own list of bought perks. the id format is the node id of the json
-        // ("arcanemastery.esp|801"), same as in the other nsm trees. unverified.
-        if (const auto api = nsm::api(); api && api->HasCustomPerkForActor) {
-            const auto id = std::format("{}|{:X}", esp_name, a_local_id);
-            return api->HasCustomPerkForActor(player->GetFormID(), id.c_str());
-        }
-        return false;
+    }
+
+    bool has_perk(std::uint32_t a_local_id)
+    {
+        const auto it = g_owned.find(a_local_id);
+        return it != g_owned.end() && it->second;
     }
 
     int rank3(std::uint32_t a_1, std::uint32_t a_2, std::uint32_t a_3)

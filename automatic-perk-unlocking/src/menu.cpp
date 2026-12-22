@@ -36,13 +36,30 @@ namespace apu::menu
 
             ImGuiMCP::Separator();
 
-            // --- perk points (-1 to 1) ---
-            int perk_points = settings::get_perk_points();
-            if (ImGuiMCP::SliderInt("perk points", &perk_points, -1, 1)) {
-                settings::set_perk_points(perk_points);
+            // --- perk points mode ---
+            // internal values stay the same as before (so existing inis keep working):
+            // 0 = disabled (always 0 points), -1 = normal perk points (feature off), 1 = infinite perk points.
+            struct option { int value; const char* label; };
+            static constexpr option options[] = {
+                { 0, "disabled" }, { -1, "normal perk points" }, { 1, "infinite perk points" },
+            };
+            const int perk_points = settings::get_perk_points();
+            const char* preview = options[1].label;
+            for (const auto& o : options) {
+                if (o.value == perk_points) {
+                    preview = o.label;
+                }
             }
-            ImGuiMCP::SetItemTooltip("the number of perk points which will always be available. "
-                                     "-1 disables feature (perk points accumulate normally).");
+            if (ImGuiMCP::BeginCombo("perk points", preview)) {
+                for (const auto& o : options) {
+                    if (ImGuiMCP::Selectable(o.label, o.value == perk_points)) {
+                        settings::set_perk_points(o.value);
+                    }
+                }
+                ImGuiMCP::EndCombo();
+            }
+            ImGuiMCP::SetItemTooltip("disabled: no perk points at all. normal perk points: the mod does not touch "
+                                     "perk points. infinite perk points: always 1 perk point available.");
 
             ImGuiMCP::Separator();
 

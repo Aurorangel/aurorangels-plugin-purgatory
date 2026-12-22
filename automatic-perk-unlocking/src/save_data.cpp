@@ -7,8 +7,8 @@ namespace apu::save_data
 {
     namespace
     {
-        constexpr std::uint32_t mod_id = 'apus';  // this mod's id inside the co-save
-        constexpr std::uint32_t record_type = 'data';
+        constexpr std::uint32_t mod_id = 'APUS';  // this mod's id inside the co-save
+        constexpr std::uint32_t record_type = 'DATA';
         constexpr std::uint32_t record_version = 1;
 
         // atomic: the menu (another thread) checks whether the save is initialized.

@@ -14,7 +14,7 @@ namespace apu::settings
     bool is_skill_enabled(std::size_t a_index);
     void set_skill_enabled(std::size_t a_index, bool a_enabled);  // also writes the ini
 
-    // -1 disables the feature. 0 or 1: fixed perk point count in the skills menu.
+    // -1 = normal perk points (feature off). 0 = disabled (always 0 points). 1 = infinite perk points (always 1).
     int  get_perk_points();
     void set_perk_points(int a_value);  // also writes the ini
 }

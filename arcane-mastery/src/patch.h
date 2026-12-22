@@ -9,4 +9,6 @@ namespace am::patch
     //  - sound level of weapons, projectiles and spell effects set to silent (hushed soul)
     // these also affect npcs that use the same forms. see README.
     void update();
+    // call when a save is loaded: everything is applied again on the next update.
+    void on_load();
 }

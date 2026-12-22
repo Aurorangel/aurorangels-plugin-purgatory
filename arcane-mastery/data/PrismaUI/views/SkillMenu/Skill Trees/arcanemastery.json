@@ -15,7 +15,7 @@
     "initialLevel": 1,
     "nodes": [
         {
-            "description": "spell damage and bound weapon damage +25%; alteration, restoration and illusion spells +25% stronger.",
+            "description": "your damaging spells and bound weapons deal 25% more damage, and your alteration, restoration and illusion spells are 25% stronger.",
             "id": "arcanemastery.esp|801",
             "links": [
                 "arcanemastery.esp|810",
@@ -27,7 +27,7 @@
             "name": "Arcane Mastery",
             "nextRanks": [
                 {
-                    "description": "...+50%.",
+                    "description": "your damaging spells and bound weapons deal 50% more damage, and your alteration, restoration and illusion spells are 50% stronger.",
                     "id": "arcanemastery.esp|802",
                     "name": "Arcane Mastery",
                     "perk": "arcanemastery.esp|802",
@@ -46,7 +46,7 @@
                     ]
                 },
                 {
-                    "description": "...+75%.",
+                    "description": "your damaging spells and bound weapons deal 75% more damage, and your alteration, restoration and illusion spells are 75% stronger.",
                     "id": "arcanemastery.esp|803",
                     "name": "Arcane Mastery",
                     "perk": "arcanemastery.esp|803",
@@ -65,7 +65,7 @@
                     ]
                 },
                 {
-                    "description": "...+100%.",
+                    "description": "your damaging spells and bound weapons deal 100% more damage, and your alteration, restoration and illusion spells are 100% stronger.",
                     "id": "arcanemastery.esp|804",
                     "name": "Arcane Mastery",
                     "perk": "arcanemastery.esp|804",
@@ -91,7 +91,7 @@
             "y": 88
         },
         {
-            "description": "bound weapons deal +1% damage for each level of this tree, no cap.",
+            "description": "bound weapons deal 1% more damage for each level of this tree (tree level 50 = +50%), with no cap. adds to arcane mastery.",
             "id": "arcanemastery.esp|810",
             "links": [
                 "arcanemastery.esp|811"
@@ -141,17 +141,17 @@
             "y": 58
         },
         {
-            "description": "bound weapons ignore 33% of armor.",
+            "description": "your bound weapons ignore 33% of the armor of the enemy, and all your spells ignore 33% of the magic and elemental resistance of the target.",
             "id": "arcanemastery.esp|812",
             "links": [
                 "arcanemastery.esp|815"
             ],
-            "name": "Edge Beyond Armor",
+            "name": "Piercing Magic",
             "nextRanks": [
                 {
-                    "description": "bound weapons ignore 66% of armor.",
+                    "description": "your bound weapons ignore 66% of the armor of the enemy, and all your spells ignore 66% of the magic and elemental resistance of the target.",
                     "id": "arcanemastery.esp|813",
-                    "name": "Edge Beyond Armor",
+                    "name": "Piercing Magic",
                     "perk": "arcanemastery.esp|813",
                     "perkCost": 1,
                     "requirements": [
@@ -168,9 +168,9 @@
                     ]
                 },
                 {
-                    "description": "bound weapons ignore 100% of armor.",
+                    "description": "your bound weapons ignore 100% of the armor of the enemy, and all your spells ignore 100% of the magic and elemental resistance of the target.",
                     "id": "arcanemastery.esp|814",
-                    "name": "Edge Beyond Armor",
+                    "name": "Piercing Magic",
                     "perk": "arcanemastery.esp|814",
                     "perkCost": 1,
                     "requirements": [
@@ -205,7 +205,7 @@
             "y": 46
         },
         {
-            "description": "bound weapons stay in your hand until you sheathe them.",
+            "description": "bound weapons no longer expire. they stay in your hand until you sheathe your weapon.",
             "id": "arcanemastery.esp|815",
             "links": [],
             "name": "Unbroken Summons",
@@ -292,7 +292,7 @@
             "y": 74
         },
         {
-            "description": "fire deals 33% more damage and halts natural healing longer. frost drains 33% more stamina. shock drains 33% more magicka.",
+            "description": "fire spells deal 33% more damage and stop the natural healing of the target for longer. frost spells drain 33% more stamina and shock spells drain 33% more magicka (only spells that already drain).",
             "id": "arcanemastery.esp|823",
             "links": [
                 "arcanemastery.esp|826"
@@ -300,7 +300,7 @@
             "name": "Elemental Ruin",
             "nextRanks": [
                 {
-                    "description": "fire/frost/shock effects 66% stronger.",
+                    "description": "fire spells deal 66% more damage and stop the natural healing of the target for longer. frost spells drain 66% more stamina and shock spells drain 66% more magicka (only spells that already drain).",
                     "id": "arcanemastery.esp|824",
                     "name": "Elemental Ruin",
                     "perk": "arcanemastery.esp|824",
@@ -319,7 +319,7 @@
                     ]
                 },
                 {
-                    "description": "fire/frost/shock effects 100% stronger.",
+                    "description": "fire spells deal 100% more damage and stop the natural healing of the target for longer. frost spells drain 100% more stamina and shock spells drain 100% more magicka (only spells that already drain).",
                     "id": "arcanemastery.esp|825",
                     "name": "Elemental Ruin",
                     "perk": "arcanemastery.esp|825",
@@ -356,13 +356,13 @@
             "y": 60
         },
         {
-            "description": "all other damage spells deal 33% more damage.",
+            "description": "damage spells that are not fire, frost or shock deal 33% more damage.",
             "id": "arcanemastery.esp|826",
             "links": [],
             "name": "Raw Ruin",
             "nextRanks": [
                 {
-                    "description": "all other damage spells deal 66% more damage.",
+                    "description": "damage spells that are not fire, frost or shock deal 66% more damage.",
                     "id": "arcanemastery.esp|827",
                     "name": "Raw Ruin",
                     "perk": "arcanemastery.esp|827",
@@ -381,7 +381,7 @@
                     ]
                 },
                 {
-                    "description": "all other damage spells deal 100% more damage.",
+                    "description": "damage spells that are not fire, frost or shock deal 100% more damage.",
                     "id": "arcanemastery.esp|828",
                     "name": "Raw Ruin",
                     "perk": "arcanemastery.esp|828",
@@ -418,7 +418,7 @@
             "y": 46
         },
         {
-            "description": "illusion spells affect targets up to 2x your level.",
+            "description": "illusion spells affect enemies of up to 2 times the level they normally affect.",
             "id": "arcanemastery.esp|830",
             "links": [
                 "arcanemastery.esp|833"
@@ -426,7 +426,7 @@
             "name": "Dominating Mind",
             "nextRanks": [
                 {
-                    "description": "illusion spells affect targets up to 3x your level.",
+                    "description": "illusion spells affect enemies of up to 3 times the level they normally affect.",
                     "id": "arcanemastery.esp|831",
                     "name": "Dominating Mind",
                     "perk": "arcanemastery.esp|831",
@@ -445,7 +445,7 @@
                     ]
                 },
                 {
-                    "description": "illusion spells affect targets up to 5x your level.",
+                    "description": "illusion spells affect enemies of up to 5 times the level they normally affect.",
                     "id": "arcanemastery.esp|832",
                     "name": "Dominating Mind",
                     "perk": "arcanemastery.esp|832",
@@ -482,7 +482,7 @@
             "y": 74
         },
         {
-            "description": "illusion area is 2x larger.",
+            "description": "the area of illusion spells is 2 times larger.",
             "id": "arcanemastery.esp|833",
             "links": [
                 "arcanemastery.esp|836"
@@ -490,7 +490,7 @@
             "name": "Widening Veil",
             "nextRanks": [
                 {
-                    "description": "illusion area is 3x larger.",
+                    "description": "the area of illusion spells is 3 times larger.",
                     "id": "arcanemastery.esp|834",
                     "name": "Widening Veil",
                     "perk": "arcanemastery.esp|834",
@@ -509,7 +509,7 @@
                     ]
                 },
                 {
-                    "description": "illusion area is 5x larger.",
+                    "description": "the area of illusion spells is 5 times larger.",
                     "id": "arcanemastery.esp|835",
                     "name": "Widening Veil",
                     "perk": "arcanemastery.esp|835",
@@ -546,7 +546,7 @@
             "y": 60
         },
         {
-            "description": "you are 100% silent to detection: shouts, spells, attacks, arrows and movement make no noise for enemies. you still sound normal.",
+            "description": "you are 100% silent to enemy detection. spells, shouts, attacks, arrows and movement make no noise for them. you still sound normal to your ears.",
             "id": "arcanemastery.esp|836",
             "links": [],
             "name": "Hushed Soul",
@@ -569,7 +569,7 @@
             "y": 46
         },
         {
-            "description": "mage armor effect is 2x stronger.",
+            "description": "alteration protection spells (like mage armor) are 2 times stronger.",
             "id": "arcanemastery.esp|840",
             "links": [
                 "arcanemastery.esp|843"
@@ -577,7 +577,7 @@
             "name": "Living Ward",
             "nextRanks": [
                 {
-                    "description": "mage armor effect is 3x stronger.",
+                    "description": "alteration protection spells (like mage armor) are 3 times stronger.",
                     "id": "arcanemastery.esp|841",
                     "name": "Living Ward",
                     "perk": "arcanemastery.esp|841",
@@ -596,7 +596,7 @@
                     ]
                 },
                 {
-                    "description": "mage armor effect is 5x stronger.",
+                    "description": "alteration protection spells (like mage armor) are 5 times stronger.",
                     "id": "arcanemastery.esp|842",
                     "name": "Living Ward",
                     "perk": "arcanemastery.esp|842",
@@ -633,7 +633,7 @@
             "y": 74
         },
         {
-            "description": "detect spells reach 2x farther.",
+            "description": "detect spells reach 2 times farther.",
             "id": "arcanemastery.esp|843",
             "links": [
                 "arcanemastery.esp|846"
@@ -641,7 +641,7 @@
             "name": "Far Senses",
             "nextRanks": [
                 {
-                    "description": "detect spells reach 3x farther.",
+                    "description": "detect spells reach 3 times farther.",
                     "id": "arcanemastery.esp|844",
                     "name": "Far Senses",
                     "perk": "arcanemastery.esp|844",
@@ -660,7 +660,7 @@
                     ]
                 },
                 {
-                    "description": "detect spells reach 5x farther.",
+                    "description": "detect spells reach 5 times farther.",
                     "id": "arcanemastery.esp|845",
                     "name": "Far Senses",
                     "perk": "arcanemastery.esp|845",
@@ -697,13 +697,13 @@
             "y": 60
         },
         {
-            "description": "alteration effects work on targets up to 2x your level.",
+            "description": "alteration spells that have a level limit affect enemies of up to 2 times that level, and paralysis lasts 2 times longer.",
             "id": "arcanemastery.esp|846",
             "links": [],
             "name": "Bending Will",
             "nextRanks": [
                 {
-                    "description": "alteration effects work on targets up to 3x your level.",
+                    "description": "alteration spells that have a level limit affect enemies of up to 3 times that level, and paralysis lasts 3 times longer.",
                     "id": "arcanemastery.esp|847",
                     "name": "Bending Will",
                     "perk": "arcanemastery.esp|847",
@@ -722,7 +722,7 @@
                     ]
                 },
                 {
-                    "description": "alteration effects work on targets up to 5x your level.",
+                    "description": "alteration spells that have a level limit affect enemies of up to 5 times that level, and paralysis lasts 5 times longer.",
                     "id": "arcanemastery.esp|848",
                     "name": "Bending Will",
                     "perk": "arcanemastery.esp|848",
@@ -759,7 +759,7 @@
             "y": 46
         },
         {
-            "description": "restoration effects (such as damage to undead) and matching enchantments are 33% stronger.",
+            "description": "restoration damage (like damage to undead) and restoration enchantments that do the same are 33% stronger.",
             "id": "arcanemastery.esp|850",
             "links": [
                 "arcanemastery.esp|853"
@@ -767,7 +767,7 @@
             "name": "Radiant Wrath",
             "nextRanks": [
                 {
-                    "description": "66% stronger.",
+                    "description": "restoration damage (like damage to undead) and restoration enchantments that do the same are 66% stronger.",
                     "id": "arcanemastery.esp|851",
                     "name": "Radiant Wrath",
                     "perk": "arcanemastery.esp|851",
@@ -786,7 +786,7 @@
                     ]
                 },
                 {
-                    "description": "100% stronger.",
+                    "description": "restoration damage (like damage to undead) and restoration enchantments that do the same are 100% stronger.",
                     "id": "arcanemastery.esp|852",
                     "name": "Radiant Wrath",
                     "perk": "arcanemastery.esp|852",
@@ -823,7 +823,7 @@
             "y": 74
         },
         {
-            "description": "healing effects (including siphon and absorb enchantments) heal 33% more.",
+            "description": "healing from healing effects, including absorb and siphon enchantments, is 33% stronger.",
             "id": "arcanemastery.esp|853",
             "links": [
                 "arcanemastery.esp|856"
@@ -831,7 +831,7 @@
             "name": "Deep Mending",
             "nextRanks": [
                 {
-                    "description": "66% more.",
+                    "description": "healing from healing effects, including absorb and siphon enchantments, is 66% stronger.",
                     "id": "arcanemastery.esp|854",
                     "name": "Deep Mending",
                     "perk": "arcanemastery.esp|854",
@@ -850,7 +850,7 @@
                     ]
                 },
                 {
-                    "description": "100% more.",
+                    "description": "healing from healing effects, including absorb and siphon enchantments, is 100% stronger.",
                     "id": "arcanemastery.esp|855",
                     "name": "Deep Mending",
                     "perk": "arcanemastery.esp|855",
@@ -887,13 +887,13 @@
             "y": 60
         },
         {
-            "description": "restoration effects work on targets up to 2x your level.",
+            "description": "restoration spells that have a level limit (like turn undead) affect enemies of up to 2 times that level.",
             "id": "arcanemastery.esp|856",
             "links": [],
             "name": "Sacred Reach",
             "nextRanks": [
                 {
-                    "description": "up to 3x your level.",
+                    "description": "restoration spells that have a level limit (like turn undead) affect enemies of up to 3 times that level.",
                     "id": "arcanemastery.esp|857",
                     "name": "Sacred Reach",
                     "perk": "arcanemastery.esp|857",
@@ -912,7 +912,7 @@
                     ]
                 },
                 {
-                    "description": "up to 5x your level.",
+                    "description": "restoration spells that have a level limit (like turn undead) affect enemies of up to 5 times that level.",
                     "id": "arcanemastery.esp|858",
                     "name": "Sacred Reach",
                     "perk": "arcanemastery.esp|858",
@@ -949,7 +949,7 @@
             "y": 46
         },
         {
-            "description": "spell cast and channel time is halved. needs every other perk at max rank.",
+            "description": "the cast and channel time of all spells is cut in half. needs every other perk of the tree at max rank.",
             "id": "arcanemastery.esp|860",
             "links": [],
             "name": "Quickened Casting",

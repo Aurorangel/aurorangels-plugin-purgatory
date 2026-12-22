@@ -50,6 +50,7 @@ namespace
         case SKSE::MessagingInterface::kPostLoadGame:
         case SKSE::MessagingInterface::kNewGame:
             g_ready = true;
+            am::patch::on_load();
             break;
         default:
             break;

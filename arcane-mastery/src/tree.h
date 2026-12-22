@@ -5,7 +5,11 @@ namespace am::tree
     constexpr auto esp_name = "arcanemastery.esp"sv;
     constexpr auto skill_id = "arcanemastery";
 
-    // true if the player owns the perk (local form id inside arcanemastery.esp).
+    // reads which perks the player owns, once. call at the start of each update tick and before
+    // anything that uses has_perk(). has_perk() only reads this cached result.
+    void refresh_perks();
+
+    // true if the player owns the perk (local form id inside arcanemastery.esp), as of the last refresh.
     bool has_perk(std::uint32_t a_local_id);
 
     // highest owned rank of a 3 rank perk: 0 (none) to 3. ids are the three rank perks.

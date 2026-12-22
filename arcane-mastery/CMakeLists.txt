@@ -9,5 +9,6 @@ add_skse_mod(${PROJECT_NAME} SOURCES
     src/nsm.cpp
     src/tree.cpp
     src/effects.cpp
+    src/magnitude.cpp
     src/patch.cpp
 )

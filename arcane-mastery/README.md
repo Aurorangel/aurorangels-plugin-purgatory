@@ -29,6 +29,18 @@ everything is written. nothing is compiled or tested in game. how each one works
 | fire halts regen | sets the target heal rate multiplier to 0 for 3 to 9 seconds, then puts it back |
 | widening veil, quickened casting, hushed soul | data patch of the forms (spell area, spell charge time, sound level of weapons, projectiles and spell effects, plus the player movement noise multiplier). originals are stored and restored when the perk is gone. **these also affect npcs that use the same forms** |
 
+## update (2026-12-20): numbers are patched in the data
+
+magnitudes of spells and enchantments, paralysis duration and the damage of bound weapons are now written into the game data from the perks owned (and the tree level), and restored when a perk is gone. so the spell card shows the real numbers. the `AddTarget` hook now only marks fire targets for the regen halt. the log writes `perks owned: ...` every time the set of perks or the tree level changes, to check that the dll sees the perks. as with the other data patches, **npcs that use the same spells, enchantments and bound weapons are affected too**.
+
+## update (2026-12-20, 2): native perk entry points
+
+patching the spell data only changed the spell card, not the real damage. so, like ordinator does, part of the perks are now **perk entry points** in `arcanemastery.esp` (mod spell magnitude and mod spell duration, multiply, with conditions on the magic effect keywords). the game applies those by itself and shows them in the card. the esp builder was checked byte by byte against an ordinator entry. covered natively: fire/frost/shock damage (root and elemental ruin), restore health (root and deep mending), armor spells (living ward, root), paralysis duration (alteration level perk), influence effects such as calm, fear and frenzy (illusion level perk). a lower rank is switched off when the next rank is owned, so ranks do not stack.
+
+everything else (non elemental damage spells, enchantments, undead damage, absorb, detect range, other level capped effects, illusion area, cast time, silence, bound weapon damage) is still patched in the data by the dll. if one of those also shows only on the card, it needs its own entry point or hook.
+
+piercing magic (the old armor penetration perk) now also makes all the player's spells ignore 33/66/100% of the resistance of the target (hook on `CheckResistance`, slot 0x0A), besides the armor ignoring of bound weapon hits.
+
 ## things to know
 
 - vanilla paralysis has no level cap, so the alteration level perk multiplies its duration by 2/3/5 instead (approved). other alteration effects with a level cap get the level multiplier.

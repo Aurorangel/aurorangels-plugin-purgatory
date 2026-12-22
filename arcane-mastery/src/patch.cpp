@@ -3,11 +3,16 @@
 //
 #include "pch.h"
 
+#include "magnitude.h"
 #include "patch.h"
 #include "perks.h"
 #include "tree.h"
 
+#include <algorithm>
+#include <format>
+#include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace am::patch
 {
@@ -18,9 +23,16 @@ namespace am::patch
         std::unordered_map<RE::SpellItem*, float>             g_charge;
         std::unordered_map<RE::TESObjectWEAP*, RE::SOUND_LEVEL> g_weap_sound;
         std::unordered_map<RE::BGSProjectile*, RE::SOUND_LEVEL> g_proj_sound;
+        std::unordered_map<RE::BGSExplosion*, RE::SOUND_LEVEL>  g_expl_sound;
+        bool  g_noise_active = false;
+        float g_noise_mod = 0.0f;   // temporary modifier added to movement noise while silent
         std::unordered_map<RE::EffectSetting*, RE::SOUND_LEVEL> g_fx_sound;
 
         std::unordered_map<RE::Effect*, std::uint32_t>        g_bound_duration;
+
+        std::unordered_map<RE::Effect*, float>                g_magnitude;
+        std::unordered_map<RE::TESObjectWEAP*, std::uint16_t> g_bound_damage;
+        std::vector<std::uint8_t>                             g_signature;
 
         int  g_area_rank = 0;
         bool g_perm = false;
@@ -70,6 +82,44 @@ namespace am::patch
             }
         }
 
+        // magnitude of every spell and enchantment effect, from the perks. patching the data (instead of
+        // scaling while casting) is what makes the spell card show the new numbers.
+        void apply_magnitudes()
+        {
+            const auto handler = RE::TESDataHandler::GetSingleton();
+            const auto patch_item = [](RE::MagicItem* a_item) {
+                for (const auto effect : a_item->effects) {
+                    if (!effect || !effect->baseEffect) {
+                        continue;
+                    }
+                    const auto it = g_magnitude.try_emplace(effect, effect->effectItem.magnitude).first;
+                    effect->effectItem.magnitude = it->second * magnitude::factor(a_item, effect->baseEffect);
+
+                }
+            };
+            for (const auto spell : handler->GetFormArray<RE::SpellItem>()) {
+                if (spell) patch_item(spell);
+            }
+            for (const auto ench : handler->GetFormArray<RE::EnchantmentItem>()) {
+                if (ench) patch_item(ench);
+            }
+        }
+
+        // bound weapons: damage of the weapon form (root + 1% per tree level).
+        void apply_bound_weapon_damage()
+        {
+            const auto  handler = RE::TESDataHandler::GetSingleton();
+            const float mult = 1.0f + magnitude::bound_weapon_bonus();
+            for (const auto weap : handler->GetFormArray<RE::TESObjectWEAP>()) {
+                if (!weap || !weap->IsBound()) {
+                    continue;
+                }
+                const auto it = g_bound_damage.try_emplace(weap, weap->attackDamage).first;
+                weap->attackDamage = static_cast<std::uint16_t>(
+                    std::min(65535.0f, std::round(static_cast<float>(it->second) * mult)));
+            }
+        }
+
         void apply_charge(bool a_fast)
         {
             const auto handler = RE::TESDataHandler::GetSingleton();
@@ -103,9 +153,43 @@ namespace am::patch
                     fx->data.castingSoundLevel = a_silent ? RE::SOUND_LEVEL::kSilent : it->second;
                 }
             }
-            // footsteps and other movement noise: the player's own multiplier.
-            if (const auto player = RE::PlayerCharacter::GetSingleton()) {
-                player->AsActorValueOwner()->SetBaseActorValue(RE::ActorValue::kMovementNoiseMult, a_silent ? 0.0f : 1.0f);
+            for (const auto expl : handler->GetFormArray<RE::BGSExplosion>()) {
+                if (expl) {
+                    const auto it = g_expl_sound.try_emplace(expl, expl->data.eSoundLevel.get()).first;
+                    expl->data.eSoundLevel = a_silent ? RE::SOUND_LEVEL::kSilent : it->second;
+                }
+            }
+        }
+
+        // footsteps and other movement noise: the player's own multiplier. the engine and other mods can
+        // change it, so this runs every tick while the perk is owned, and takes back its own modifier after.
+        void enforce_movement_noise(bool a_silent)
+        {
+            const auto player = RE::PlayerCharacter::GetSingleton();
+            if (!player) {
+                return;
+            }
+            const auto owner = player->AsActorValueOwner();
+            constexpr auto av = RE::ActorValue::kMovementNoiseMult;
+            if (a_silent) {
+                if (!g_noise_active) {
+                    g_noise_active = true;
+                    owner->SetBaseActorValue(av, 0.0f);
+                }
+                // keep the total at exactly 0, in both directions. the other modifiers (sneak, armor, other
+                // mods) change over time, so a fixed correction would drift to a negative value.
+                const float current = owner->GetActorValue(av);
+                if (std::abs(current) > 0.001f) {
+                    owner->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, av, -current);
+                    g_noise_mod -= current;
+                }
+            } else if (g_noise_active) {
+                if (g_noise_mod != 0.0f) {
+                    owner->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, av, -g_noise_mod);
+                    g_noise_mod = 0.0f;
+                }
+                owner->SetBaseActorValue(av, 1.0f);
+                g_noise_active = false;
             }
         }
     }
@@ -113,9 +197,29 @@ namespace am::patch
     void update()
     {
         using namespace am::id;
+        tree::refresh_perks();
         const int  area = tree::rank3(ill_area_1, ill_area_2, ill_area_3);
         const bool fast = tree::has_perk(capstone);
         const bool silent = tree::has_perk(ill_silent);
+
+        // owned perks (and the tree level) as a signature: magnitudes are rebuilt only when it changes.
+        std::vector<std::uint8_t> sig;
+        sig.reserve(std::size(am::id::all_perks) + 1);
+        std::string owned;
+        for (const auto perk_id : am::id::all_perks) {
+            const bool has = tree::has_perk(perk_id);
+            sig.push_back(has ? 1 : 0);
+            if (has) owned += std::format(" {:X}", perk_id);
+        }
+        sig.push_back(static_cast<std::uint8_t>(tree::level() & 0xFF));
+        sig.push_back(static_cast<std::uint8_t>((tree::level() >> 8) & 0xFF));
+        if (g_first || sig != g_signature) {
+            g_signature = sig;
+            apply_magnitudes();
+            apply_bound_weapon_damage();
+            SKSE::log::info("perks owned:{} | tree level {} | movement noise {:.2f}", owned.empty() ? " none" : owned, tree::level(),
+                RE::PlayerCharacter::GetSingleton()->AsActorValueOwner()->GetActorValue(RE::ActorValue::kMovementNoiseMult));
+        }
 
         // only touch forms when something changed (or on the first run, to reset a bad state).
         if (g_first || area != g_area_rank) {
@@ -137,6 +241,9 @@ namespace am::patch
             g_silent = silent;
             SKSE::log::info("silence {}", silent ? "on" : "off");
         }
+        enforce_movement_noise(g_silent);
         g_first = false;
     }
+
+    void on_load() { g_first = true; }
 }
