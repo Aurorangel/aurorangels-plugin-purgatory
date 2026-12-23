@@ -12,7 +12,10 @@ gpl-3.0.
 
 ## what it does (same as the original)
 1. on every skill increase, for each enabled tree whose skill rose: adds the perks with level <= skill and removes the listed perks with a higher level. shows "gained perk" / "lost perk" notifications.
-2. while the vanilla skills menu is open, the perk point count stays at the chosen value (-1 disables, 0 or 1. 1 means infinite).
+2. while the vanilla skills menu is open, perk points follow the option chosen in the menu (a list with three options):
+   - disabled: no perk points (0 in the ini)
+   - normal perk points: the mod does not touch perk points (-1 in the ini)
+   - infinite perk points: always 1 perk point available (1 in the ini)
 3. nothing happens until **initialize** is clicked in the menu. this happens once per save. after that the button disappears and a note says the mod is already initialized.
 
 ## differences from the papyrus version

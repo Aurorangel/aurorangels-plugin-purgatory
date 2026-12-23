@@ -2,7 +2,7 @@
 # built from the repo root together with the other mods.
 
 cmake_minimum_required(VERSION 3.24)
-project(automaticperkunlocking VERSION 2.0.0 LANGUAGES CXX)
+project(automaticperkunlocking VERSION 2.0.1 LANGUAGES CXX)
 
 include("${CMAKE_CURRENT_LIST_DIR}/../cmake/skse_mod.cmake")
 
