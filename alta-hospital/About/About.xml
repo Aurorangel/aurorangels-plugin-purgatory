@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Alta do Hospital (local)</name>
+  <author>Aurora</author>
+  <packageId>aurora.altahospital</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>Adamas.Hospital</packageId><displayName>Hospital</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2992224079</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>Adamas.Hospital</li>
+  </loadAfter>
+  <description>A cured patient who got stuck is discharged after a few days, pays the bill and leaves.
+
+PT-BR: Paciente curado que ficou preso recebe alta depois de alguns dias, paga a conta e vai embora. [AI 辅助生成]</description>
+</ModMetaData>

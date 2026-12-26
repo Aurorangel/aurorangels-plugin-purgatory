@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkTypeDef>
+    <defName>AuroraEnsinar</defName>
+    <labelShort>Teach</labelShort>
+    <pawnLabel>Teacher</pawnLabel>
+    <gerundLabel>teaching</gerundLabel>
+    <verb>teach</verb>
+    <description>Go to the room the hour before a class this colonist teaches (Life Lessons and Progression: Education).</description>
+    <naturalPriority>1250</naturalPriority>
+    <requireCapableColonist>false</requireCapableColonist>
+    <workTags><li>Social</li></workTags>
+    <relevantSkills><li>Social</li><li>Intellectual</li></relevantSkills>
+  </WorkTypeDef>
+  <WorkGiverDef>
+    <defName>AuroraEnsinarAula</defName>
+    <label>wait for class</label>
+    <giverClass>EscolaAutomatica.WorkGiver_Ensinar</giverClass>
+    <workType>AuroraEnsinar</workType>
+    <verb>teach</verb>
+    <gerund>teaching</gerund>
+  </WorkGiverDef>
+</Defs>

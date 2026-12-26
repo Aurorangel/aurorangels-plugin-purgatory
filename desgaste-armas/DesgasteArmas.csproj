@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RimWorld>F:\SteamLibrary\steamapps\common\RimWorld</RimWorld>
+    <OutputPath>$(RimWorld)\Mods\DesgasteArmas\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(RimWorld)\Assembly-CSharp.dll;$(RimWorld)\UnityStubs.dll;$(RimWorld)\Waylith*.dll" Private="false" />
+    <Reference Include="F:\SteamLibrary\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

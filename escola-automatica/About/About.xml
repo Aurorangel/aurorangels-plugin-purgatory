@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Escola Automatica (local)</name>
+  <author>Aurora</author>
+  <packageId>aurora.escolaautomatica</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>GhostData.lifelessons</packageId><displayName>Life Lessons</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2920678419</steamWorkshopUrl></li>
+    <li><packageId>ferny.progressioneducation</packageId><displayName>Progression: Education</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3590863552</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>GhostData.lifelessons</li>
+    <li>ferny.progressioneducation</li>
+    <li>brrainz.harmony</li>
+    <li>clk.nowastededucation</li>
+  </loadAfter>
+  <description>Build the classroom and classes create themselves, in Life Lessons and Progression: Education: teacher, subject, students and hours.
+
+PT-BR: Monta a sala de aula e as turmas se criam sozinhas, no Life Lessons e no Progression: Education: professor, assunto, alunos e horário. [AI 辅助生成]</description>
+</ModMetaData>
