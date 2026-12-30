@@ -22,6 +22,7 @@ namespace PsycastCustoZero
             h.Patch(AccessTools.Method(typeof(AbilityExtension_PsycastWordOfSerenity), "PsyfocusCostForTarget"),
                 postfix: new HarmonyMethod(typeof(Start), nameof(NoFocus)));
             Tempo.Patch(h);
+            Recarga.Patch(h);
         }
 
         static void NoFocus(ref float __result) => __result = 0f;

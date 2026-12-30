@@ -7,9 +7,11 @@
   <loadAfter><li>VanillaExpanded.VPsycastsE</li></loadAfter>
   <description>Vanilla Psycasts Expanded psycasts cost 0 psyfocus and 0 neural heat, including constructs, skipdoors and maintained psycasts.
 Psycasts no longer age the caster.
+Optional (on by default): no psycast cooldown.
 A mod settings slider reduces casting time (default 50%).
 
 PT-BR: Psycasts do Vanilla Psycasts Expanded custam 0 de psyfocus e 0 de calor neural, inclusive constructos, skipdoor e psycasts mantidos.
 Psycasts não envelhecem mais quem conjura.
+Opção (ligada por padrão): psycasts sem tempo de recarga.
 Slider nas opções do mod reduz o tempo de conjuração (padrão 50%).</description>
 </ModMetaData>

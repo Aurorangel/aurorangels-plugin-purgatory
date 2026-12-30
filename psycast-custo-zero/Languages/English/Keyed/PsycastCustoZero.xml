@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PsycastCustoZero_CastTime>Psycast casting time reduction: {0}%</PsycastCustoZero_CastTime>
+  <PsycastCustoZero_NoCooldown>No psycast cooldown</PsycastCustoZero_NoCooldown>
+  <PsycastCustoZero_NoCooldownTip>Autocast still waits each psycast's normal cooldown before repeating it.</PsycastCustoZero_NoCooldownTip>
 </LanguageData>

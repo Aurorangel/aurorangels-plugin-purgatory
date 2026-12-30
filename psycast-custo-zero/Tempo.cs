@@ -9,7 +9,12 @@ namespace PsycastCustoZero
     public class Config : ModSettings
     {
         public static float Reducao = 50f; // % cut from psycast casting time
-        public override void ExposeData() => Scribe_Values.Look(ref Reducao, "reducaoTempo", 50f);
+        public static bool SemRecarga = true;
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref Reducao, "reducaoTempo", 50f);
+            Scribe_Values.Look(ref SemRecarga, "semRecarga", true);
+        }
         public static float Fator => 1f - Reducao / 100f;
     }
 
@@ -25,6 +30,8 @@ namespace PsycastCustoZero
             l.Begin(inRect);
             l.Label("PsycastCustoZero_CastTime".Translate(Config.Reducao.ToString("0")));
             Config.Reducao = (float)Math.Round(l.Slider(Config.Reducao, 0f, 100f) / 5f) * 5f;
+            l.CheckboxLabeled("PsycastCustoZero_NoCooldown".Translate(), ref Config.SemRecarga,
+                "PsycastCustoZero_NoCooldownTip".Translate());
             l.End();
         }
     }

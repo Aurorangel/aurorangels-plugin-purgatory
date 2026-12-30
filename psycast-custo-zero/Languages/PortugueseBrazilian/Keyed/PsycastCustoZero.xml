@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PsycastCustoZero_CastTime>Redução do tempo de conjuração dos psycasts: {0}%</PsycastCustoZero_CastTime>
+  <PsycastCustoZero_NoCooldown>Psycasts sem tempo de recarga</PsycastCustoZero_NoCooldown>
+  <PsycastCustoZero_NoCooldownTip>O autocast continua esperando a recarga normal de cada psycast antes de repetir.</PsycastCustoZero_NoCooldownTip>
 </LanguageData>
