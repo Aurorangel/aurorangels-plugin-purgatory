@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Mapa-Mundi Rapido (local)</name>
+  <author>local</author>
+  <packageId>local.mapamundirapido</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies><li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li></modDependencies>
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>Builds the world map while the save loads, so the World button opens without the long wait. Loading takes longer.
+
+PT-BR: Monta o mapa-mundi durante o carregamento do save, para o botao World abrir sem a longa espera. O carregamento fica mais demorado.</description>
+</ModMetaData>

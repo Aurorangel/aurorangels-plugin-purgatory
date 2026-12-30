@@ -5,3 +5,6 @@ dist/
 vcpkg_installed/
 CMakeUserPresets.json
 *.log
+**/bin/
+**/obj/
+*.csproj.user

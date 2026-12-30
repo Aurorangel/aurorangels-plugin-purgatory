@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vault Module Slots (local)</name>
+  <author>local</author>
+  <packageId>local.vaultmoduleslots</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li>
+    <li><packageId>MrHydralisk.UndergroundVault</packageId><displayName>Underground Vault</displayName></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>MrHydralisk.UndergroundVault</li></loadAfter>
+  <description>Underground Vault terminals get enough module slots to install every module at its maximum. Module maximums and costs do not change. Also works on vaults already built.
+
+Before removing this mod, uninstall all modules from your vaults, or the game will show errors.
+
+PT-BR: Os terminais do Underground Vault ganham espaços suficientes para instalar todos os módulos no máximo. Os máximos e custos dos módulos não mudam. Vale também para vaults já construídos.
+
+Antes de remover este mod, desinstale todos os módulos dos vaults, senão o jogo mostra erros.
+
+[AI-assisted]</description>
+</ModMetaData>

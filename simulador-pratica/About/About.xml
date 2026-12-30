@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Simulador de Pratica (local)</name>
+  <author>Aurora</author>
+  <packageId>aurora.simuladorpratica</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>GhostData.lifelessons</packageId><displayName>Life Lessons</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2920678419</steamWorkshopUrl></li>
+    <li><packageId>vanillaexpanded.vfecore</packageId><displayName>Vanilla Furniture Expanded</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/1718190143</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>GhostData.lifelessons</li>
+    <li>vanillaexpanded.vfecore</li>
+  </loadAfter>
+  <description>A computer that trains the practical part of Life Lessons proficiencies. It chooses what each colonist trains; uses no materials and makes no items.
+
+PT-BR: Um computador que treina a parte pratica das proficiencias do Life Lessons. O computador escolhe o que cada colono treina; nao gasta material nem produz itens. [AI 辅助生成]</description>
+</ModMetaData>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Psycast Socorro (local)</name>
+  <author>Aurora</author>
+  <packageId>aurora.psycastsocorro</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>VanillaExpanded.VPsycastsE</packageId><displayName>Vanilla Psycasts Expanded</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2842502659</steamWorkshopUrl></li>
+    <li><packageId>dev.tobot.vpe.betterautocast</packageId><displayName>Better autocasting for Vanilla Psycasts Expanded</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3199585285</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>VanillaExpanded.VPsycastsE</li>
+    <li>dev.tobot.vpe.betterautocast</li>
+  </loadAfter>
+  <description>Adds word of healing, stabilize, painblock and regrow limbs to Better Autocasting: right-click the psycast to turn it on or off per colonist. Only on colonists and allied or neutral visitors, never on enemies.
+
+PT-BR: Coloca word of healing, stabilize, painblock e regrow limbs dentro do Better Autocasting: botão direito no psycast liga ou desliga em cada colono. Só em colonos e visitantes aliados ou neutros, nunca em inimigos. [AI 辅助生成]</description>
+</ModMetaData>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>Aurora_EnchantQualityArea</defName>
+    <label>enchant quality (area)</label>
+    <description>Psychically manipulate every item in an area, raising each one's quality by one level. Works up to legendary.</description>
+    <iconPath>Abilities/Technomancer/EnchantQuality</iconPath>
+    <abilityClass>PsycastsEmArea.Ability_QualityArea</abilityClass>
+    <jobDef>VFEA_GotoTargetAndUseAbility</jobDef>
+    <requireLineOfSight>false</requireLineOfSight>
+    <range>999999</range>
+    <distanceToTarget>1.9</distanceToTarget>
+    <showUndrafted>true</showUndrafted>
+    <targetMode>Location</targetMode>
+    <castTime>720</castTime>
+    <chance>0</chance>
+    <targetingParameters>
+      <canTargetLocations>true</canTargetLocations>
+      <canTargetItems>true</canTargetItems>
+      <canTargetPawns>true</canTargetPawns>
+      <canTargetBuildings>true</canTargetBuildings>
+      <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+    </targetingParameters>
+    <castSound>VPE_EnchantQuality_Cast</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>VPE_Technomancer</path>
+        <level>5</level>
+        <order>2</order>
+        <psyfocusCost>0.32</psyfocusCost>
+        <entropyGain>0</entropyGain>
+        <prerequisites>
+          <li>VPE_EnchantQuality</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+
+  <VEF.Abilities.AbilityDef ParentName="VPE_PsycastBase">
+    <defName>Aurora_MendArea</defName>
+    <label>mend (area)</label>
+    <description>Psychically restore the condition of every damaged item and owned structure in an area, including gear worn by your people. Everything is repaired to 100%.</description>
+    <iconPath>Abilities/Technomancer/Mend</iconPath>
+    <abilityClass>PsycastsEmArea.Ability_MendArea</abilityClass>
+    <jobDef>VFEA_GotoTargetAndUseAbility</jobDef>
+    <requireLineOfSight>false</requireLineOfSight>
+    <range>999999</range>
+    <distanceToTarget>1.9</distanceToTarget>
+    <showUndrafted>true</showUndrafted>
+    <targetMode>Location</targetMode>
+    <castTime>240</castTime>
+    <chance>0</chance>
+    <targetingParameters>
+      <canTargetLocations>true</canTargetLocations>
+      <canTargetItems>true</canTargetItems>
+      <canTargetPawns>true</canTargetPawns>
+      <canTargetBuildings>true</canTargetBuildings>
+      <canTargetSelf>true</canTargetSelf>
+      <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+    </targetingParameters>
+    <castSound>VPE_Mend_Cast</castSound>
+    <modExtensions>
+      <li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+        <path>VPE_Technomancer</path>
+        <level>5</level>
+        <order>3</order>
+        <psyfocusCost>0.18</psyfocusCost>
+        <entropyGain>0</entropyGain>
+        <prerequisites>
+          <li>VPE_Mend</li>
+        </prerequisites>
+      </li>
+    </modExtensions>
+  </VEF.Abilities.AbilityDef>
+</Defs>

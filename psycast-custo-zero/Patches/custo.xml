@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/StatDef[defName="VPE_PsyfocusCostFactor"]/defaultBaseValue</xpath>
+    <value><defaultBaseValue>0</defaultBaseValue></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/*/modExtensions/li[@Class="VanillaPsycastsExpanded.AbilityExtension_Psycast"]/entropyGain</xpath>
+    <value><entropyGain>0</entropyGain></value>
+  </Operation>
+  <!-- Psycasts never age the caster (positive casterYears). Rejuvenation and target ageing stay. -->
+  <Operation Class="PatchOperationRemove">
+    <success>Always</success>
+    <xpath>Defs/*/modExtensions/li[@Class="VanillaPsycastsExpanded.Chronopath.AbilityExtension_Age"]/casterYears[number(.) &gt; 0]</xpath>
+  </Operation>
+</Patch>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>AuroraSimuladorPratica</defName>
+    <label>practice simulator</label>
+    <description>A computer that trains the practical part of proficiencies without using materials. It picks the subject for each colonist by itself.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>AuroraSimulador/Simulador</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2,2)</drawSize>
+      <shadowData><volume>(1.65, 0.3, 0.7)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>AuroraSimulador/Simulador_north</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <size>(2,1)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Production</designationCategory>
+    <tickerType>Never</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Mass>30</Mass>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+  </ThingDef>
+  <WorkTypeDef>
+    <defName>AuroraSimular</defName>
+    <labelShort>Simulate</labelShort>
+    <pawnLabel>Trainee</pawnLabel>
+    <gerundLabel>training on the simulator</gerundLabel>
+    <verb>train on the simulator</verb>
+    <description>Train the practical part of proficiencies on the simulator.</description>
+    <naturalPriority>45</naturalPriority>
+    <requireCapableColonist>false</requireCapableColonist>
+  </WorkTypeDef>
+  <WorkGiverDef>
+    <defName>AuroraSimularPratica</defName>
+    <label>train on the simulator</label>
+    <giverClass>SimuladorPratica.WorkGiver_Simular</giverClass>
+    <workType>AuroraSimular</workType>
+    <verb>train at</verb>
+    <gerund>training at</gerund>
+  </WorkGiverDef>
+  <JobDef>
+    <defName>AuroraSimular</defName>
+    <driverClass>SimuladorPratica.JobDriver_Simular</driverClass>
+    <reportString>training on the simulator.</reportString>
+  </JobDef>
+</Defs>

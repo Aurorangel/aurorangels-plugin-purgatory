@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Psycast Custo Zero (local)</name>
+  <author>local</author>
+  <packageId>local.psycastcustozero</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <loadAfter><li>VanillaExpanded.VPsycastsE</li></loadAfter>
+  <description>Vanilla Psycasts Expanded psycasts cost 0 psyfocus and 0 neural heat, including constructs, skipdoors and maintained psycasts.
+Psycasts no longer age the caster.
+A mod settings slider reduces casting time (default 50%).
+
+PT-BR: Psycasts do Vanilla Psycasts Expanded custam 0 de psyfocus e 0 de calor neural, inclusive constructos, skipdoor e psycasts mantidos.
+Psycasts não envelhecem mais quem conjura.
+Slider nas opções do mod reduz o tempo de conjuração (padrão 50%).</description>
+</ModMetaData>

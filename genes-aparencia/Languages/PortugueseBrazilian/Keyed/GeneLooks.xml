@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GeneLooks_Button>Visual dos genes</GeneLooks_Button>
+  <GeneLooks_Desc>Escolha que partes do visual dos genes ficam escondidas neste colono. Os genes continuam funcionando.</GeneLooks_Desc>
+  <GeneLooks_Title>Esconder em {0}:</GeneLooks_Title>
+  <GeneLooks_Horns>Chifres</GeneLooks_Horns>
+  <GeneLooks_Ears>Orelhas</GeneLooks_Ears>
+  <GeneLooks_Tail>Cauda</GeneLooks_Tail>
+  <GeneLooks_Wings>Asas</GeneLooks_Wings>
+  <GeneLooks_Other>Outras partes (olhos, nariz, testa...)</GeneLooks_Other>
+  <GeneLooks_Skin>Cor de pele dos genes</GeneLooks_Skin>
+  <GeneLooks_Head>Formato de cabeça dos genes</GeneLooks_Head>
+  <GeneLooks_Body>Tipo de corpo dos genes</GeneLooks_Body>
+  <GeneLooks_Fur>Pelagem</GeneLooks_Fur>
+  <GeneLooks_HideAll>Esconder tudo</GeneLooks_HideAll>
+  <GeneLooks_ShowAll>Mostrar tudo</GeneLooks_ShowAll>
+  <GeneLooks_CopyAll>Aplicar a todos os colonos</GeneLooks_CopyAll>
+</LanguageData>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Psycasts em Área (local)</name>
+  <author>Aurora</author>
+  <packageId>aurora.psycastsemarea</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>VanillaExpanded.VPsycastsE</packageId><displayName>Vanilla Psycasts Expanded</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2842502659</steamWorkshopUrl></li>
+    <li><packageId>dev.tobot.vpe.betterautocast</packageId><displayName>Better autocasting for Vanilla Psycasts Expanded</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3199585285</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>VanillaExpanded.VPsycastsE</li>
+    <li>dev.tobot.vpe.betterautocast</li>
+  </loadAfter>
+  <description>Two new technomancer psycasts: area mend and area enchant quality. Quality up to legendary and repair to 100%, with autocast by right-click.
+
+PT-BR: Dois psycasts novos do technomancer: mend em área e melhorar qualidade em área. Qualidade até legendary e conserto até 100%, com autocast no botão direito. [AI 辅助生成]</description>
+</ModMetaData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Autodoor Upgrade (local)</name>
+  <author>local</author>
+  <packageId>local.autodoorupgrade</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies><li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li></modDependencies>
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>Once autodoor research is done, all your ordinary doors (including gates, animal flaps, wide doors and mod doors) open as fast as an autodoor of the same material, with no power needed. Doors that use power still need power.
+
+PT-BR: Depois da pesquisa de autodoor, todas as suas portas comuns (incluindo portões, portinholas de animais, portas largas e portas de mods) abrem tão rápido quanto uma autodoor do mesmo material, sem precisar de energia. Portas que usam energia continuam precisando dela.
+
+[AI-assisted]</description>
+</ModMetaData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aurora_EnchantQualityArea.label>melhorar qualidade (área)</Aurora_EnchantQualityArea.label>
+  <Aurora_EnchantQualityArea.description>Manipula psiquicamente todos os itens de uma área, subindo a qualidade de cada um em um nível. Vai até legendary.</Aurora_EnchantQualityArea.description>
+  <Aurora_MendArea.label>consertar (área)</Aurora_MendArea.label>
+  <Aurora_MendArea.description>Restaura psiquicamente todos os itens e construções suas danificados numa área, incluindo o equipamento vestido pelo seu pessoal. Tudo é consertado até 100%.</Aurora_MendArea.description>
+</LanguageData>

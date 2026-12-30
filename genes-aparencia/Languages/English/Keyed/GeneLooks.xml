@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GeneLooks_Button>Gene looks</GeneLooks_Button>
+  <GeneLooks_Desc>Choose which gene visuals are hidden on this pawn. Genes keep working.</GeneLooks_Desc>
+  <GeneLooks_Title>Hide on {0}:</GeneLooks_Title>
+  <GeneLooks_Horns>Horns</GeneLooks_Horns>
+  <GeneLooks_Ears>Ears</GeneLooks_Ears>
+  <GeneLooks_Tail>Tail</GeneLooks_Tail>
+  <GeneLooks_Wings>Wings</GeneLooks_Wings>
+  <GeneLooks_Other>Other parts (eyes, nose, brow...)</GeneLooks_Other>
+  <GeneLooks_Skin>Gene skin color</GeneLooks_Skin>
+  <GeneLooks_Head>Gene head shape</GeneLooks_Head>
+  <GeneLooks_Body>Gene body type</GeneLooks_Body>
+  <GeneLooks_Fur>Fur</GeneLooks_Fur>
+  <GeneLooks_HideAll>Hide everything</GeneLooks_HideAll>
+  <GeneLooks_ShowAll>Show everything</GeneLooks_ShowAll>
+  <GeneLooks_CopyAll>Apply to all colonists</GeneLooks_CopyAll>
+</LanguageData>
