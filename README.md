@@ -50,6 +50,7 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 
 ## credits (growing list from the people i patch the mods to fit my necessities. i will ask my french hubby to keep updating this as i do my stuff)
 
+### skyrim mods
 - [CommonLibSSE-NG](https://github.com/alandtse/CommonLibSSE-NG) by [alandtse](https://github.com/alandtse) and contributors. the foundation of everything here.
 - [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352) by [Thiago099](https://github.com/Thiago099), for being a fellow brazilian and setting up this life saving mod.
 - [Xander9009](https://www.nexusmods.com/profile/Xander9009), author of the original [APU - Automatic Perk Unlocking](https://www.nexusmods.com/skyrim/mods/51231) for legendary edition that i ported.
@@ -64,6 +65,17 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 - [IcecreamAssassin](https://www.nexusmods.com/skyrimspecialedition/users/337155), author of [Legacy of the Dragonborn](https://www.nexusmods.com/skyrimspecialedition/mods/11802), whose "locate relic" power is the default entry in unlimited powers.
 - [EnaiSiaion](https://www.nexusmods.com/skyrimspecialedition/users/1004148), author of [Ordinator - Perks of Skyrim](https://www.nexusmods.com/skyrimspecialedition/mods/68425), whose perk entry point implementation was referenced for arcane mastery's native spell scaling.
 - the [SKSE](https://skse.silverlock.org/) team and [meh321](https://www.nexusmods.com/skyrimspecialedition/users/2964753) ([Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/32444)), without whom none of this runs.
+
+### rimworld mods
+- [Harmony](https://github.com/pardeike/Harmony) by [pardeike](https://github.com/pardeike) / [brrainz](https://github.com/brrainz) (RimWorld fork), the foundation for all rimworld modding here.
+- [Hospital](https://steamcommunity.com/sharedfiles/filedetails/?id=2992224079) by Adamas, which alta-hospital patches for patient discharge.
+- [Life Lessons](https://steamcommunity.com/sharedfiles/filedetails/?id=2920678419) by GhostData, providing the proficiency system that escola-automatica, pioneering-rapido and simulador-pratica build on.
+- [Progression: Education](https://steamcommunity.com/sharedfiles/filedetails/?id=3590863552) by ferny, whose classroom system escola-automatica automates.
+- [Vanilla Psycasts Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2842502659) by the Vanilla Expanded team, the psycast framework that psycast-custo-zero, psycast-socorro and psycasts-em-area extend.
+- [Better Autocasting for VPE](https://steamcommunity.com/sharedfiles/filedetails/?id=3199585285) by tobot, which psycast-socorro and psycasts-em-area hook into for right-click autocast.
+- [Vanilla Factions Expanded Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2417878030) by OskarPotocki, required by VPE and better autocasting.
+- [Vanilla Furniture Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1718190143) by the Vanilla Expanded team, whose computer simulador-pratica uses for practical training.
+- [Underground Vault](https://steamcommunity.com/sharedfiles/filedetails/?id=2939819491) by MrHydralisk, whose terminals vault-espacos expands with max module slots.
 
 ## license
 
