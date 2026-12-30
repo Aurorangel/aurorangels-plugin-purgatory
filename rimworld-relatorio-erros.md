@@ -1,0 +1,559 @@
+# Relatório de erros do RimWorld (sessão de 14:54 a 14:57 de 26/12)
+
+295 linhas de erro e 997 avisos.
+
+| Grupo | Qtde | Efeito | Situação |
+|---|---|---|---|
+| Colony Manager: gerência de caça não é criada (animal repetido) | 1 | Só a caça do Colony Manager não funciona | Corrigível no Correções Locais |
+| Giddy-Up: lista de animais (mesma causa: RG_Thrinaxodon / RG_Dodo repetidos) | 5 | Montaria pode ignorar animais | Mesma correção |
+| Save carregando: referências a armas e habilidades | 24 | Algumas armas podem perder autor/dono ou habilidade (hipótese) | Observar |
+| Referências que faltam entre mods | 110 | Faltam itens, pesquisas ou abas de alguns mods | Inofensivo |
+| Patches de XML que falharam | 70 | Um ajuste daquele mod não é aplicado | Inofensivo |
+| Definições que não carregaram (mods antigos) | 27 | O item ou efeito daquele mod não existe no jogo | Inofensivo se você não sente falta |
+| Verificação de código antigo (aviso de risco, não é erro em uso) | 26 | Pode falhar se a função for usada | Só se o mod der problema |
+| Assinaturas da Steam sem pasta | 13 | Nenhum | Inofensivo |
+| Texturas, sons e cabelos faltando | 5 | Som ou imagem faltando | Inofensivo |
+| Mods que falham ao iniciar (Hermaphrodite, RescueGoodwill, Survival Tools, Better Log, EdB, Melee Animation, AlienRace) | 13 | Uma função daquele mod pode não funcionar | Pode esperar |
+| Outros | 1 | Caso isolado | Observar |
+
+## Colony Manager: gerência de caça não é criada (animal repetido) (1)
+
+- 1x `[Colony Manager Redux] Could not create ManagerJob instance for CM_HuntingManager because it threw an exception: `
+
+## Giddy-Up: lista de animais (mesma causa: RG_Thrinaxodon / RG_Dodo repetidos) (5)
+
+- 5x `[Giddy-Up] An error occured calling AllWildAnimals. This may happen if a mod has malformed PawnKindDef when the game is trying to process the def database for the first time. Skipping...`
+
+## Save carregando: referências a armas e habilidades (24)
+
+- 6x `Could not get load ID. We're asking for something which was never added during LoadingVars. pathRelToParent=/VFEE_ArtCreator, parent=MFV_ZephyrSpear423`
+- 2x `Tried to register the same load ID twice: Thing_Human807, pathRelToParent=/codedPawn, parent=EL_HandaxeUltra818`
+- 2x `Tried to register the same load ID twice: , pathRelToParent=/bondedPawn, parent=EL_HandaxeUltra818`
+- 2x `Tried to register the same load ID twice: null, pathRelToParent=/VFEE_ArtCreator, parent=MFV_ZephyrSpear423`
+- 2x `Tried to register the same load ID twice: null, pathRelToParent=/VFEE_ArtCreator, parent=MFV_FlamingLongsword160669`
+- 2x `Exception registering Kijin3.Verb_MeleeCleave Kijin3.Verb_MeleeCleave(null) in loaded object directory with unique load ID Verb_CompEquippable_Kijin_AbyssalBladelink762_0_Kijin_Cleave: System.Argument`
+- 2x `Exception registering MVCF.ManagedVerb MVCF.ManagedVerb in loaded object directory with unique load ID CompEquippable_Kijin_AbyssalBladelink762_0_Kijin_Cleave_Managed: System.ArgumentException: An ite`
+- 2x `Could not get load ID. We're asking for something which was never added during LoadingVars. pathRelToParent=/codedPawn, parent=EL_HandaxeUltra818`
+- 2x `Could not get load ID. We're asking for something which was never added during LoadingVars. pathRelToParent=/bondedPawn, parent=EL_HandaxeUltra818`
+- 1x `Tried to register the same load ID twice: null, pathRelToParent=/VFEE_ArtCreator, parent=MFV_StonefallMace160647`
+- 1x `Tried to register the same load ID twice: null, pathRelToParent=/VFEE_ArtCreator, parent=MFV_TidebreakerMace124185`
+
+## Referências que faltam entre mods (110)
+
+- 25x `Could not resolve cross-reference to Verse.ResearchProjectDef named IndustrialProps (wanter=researchPrerequisites)`
+- 10x `Could not resolve cross-reference: No Verse.DesignatorDropdownGroupDef named IndustrialProps found to give to Verse.ThingDef VFEPD_BarrelGreen`
+- 7x `Could not resolve cross-reference: No Verse.DesignationCategoryDef named Eaves found to give to Verse.ThingDef AR_Rafter`
+- 7x `Could not resolve cross-reference to Verse.ResearchProjectDef named MedievalProps (wanter=researchPrerequisites)`
+- 6x `Could not resolve cross-reference to Verse.ResearchProjectDef named FarmProps (wanter=researchPrerequisites)`
+- 5x `Could not resolve cross-reference to Verse.ThingDef named Table_LightEndTable (wanter=things)`
+- 5x `Could not resolve cross-reference: No Verse.DesignatorDropdownGroupDef named IndustrialPropsContainers found to give to Verse.ThingDef VFEPD_ContainerGreen`
+- 4x `Could not resolve cross-reference to Verse.ResearchProjectDef named FurnitureProps (wanter=researchPrerequisites)`
+- 4x `Could not resolve cross-reference to Verse.ResearchProjectDef named SpacerProps (wanter=researchPrerequisites)`
+- 4x `Could not resolve cross-reference: No Verse.DesignatorDropdownGroupDef named SpacerProps found to give to Verse.ThingDef VFEPD_SpacerContainer`
+- 2x `Could not resolve cross-reference: No Verse.ThingDef named Couch found to give to RimWorld.PrefabThingData RimWorld.PrefabThingData`
+- 2x `Could not resolve cross-reference to Verse.WorkTypeDef named VCEF_Fishing (wanter=mechEnabledWorkTypes)`
+- 2x `Could not resolve cross-reference to Verse.ThingDef named VWE_Gun_Musket (wanter=thingDefs)`
+- 2x `Could not resolve cross-reference to Verse.ThingDef named VWE_Gun_Flintlock (wanter=thingDefs)`
+- 2x `Could not resolve cross-reference to Verse.ThingDef named VWE_Tool_Whip (wanter=thingDefs)`
+- 1x `Could not resolve cross-reference: No Verse.ThingDef named Couch found to give to Verse.ThingDefStyle Verse.ThingDefStyle`
+- 1x `Could not resolve cross-reference: No RimWorld.StatDef named PawnCombat found to give to RimWorld.StatModifier (null stat)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_ShieldGenerator_Small (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_ShieldGenerator_Large (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ResearchProjectTagDef named FernySpacerStart (wanter=startingResearchTags)`
+- 1x `Could not resolve cross-reference: No RimWorld.IncidentDef named VEE_IceAge found to give to RimWorld.StorytellerCompProperties_SingleMTB RimWorld.StorytellerCompProperties_SingleMTB`
+- 1x `Could not resolve cross-reference: No RimWorld.IncidentDef named VEE_GlobalWarming found to give to RimWorld.StorytellerCompProperties_SingleMTB RimWorld.StorytellerCompProperties_SingleMTB`
+- 1x `Could not resolve cross-reference: No Verse.BuildableDef named VFEPD_SteelBookshelf found to give to VFEProps.PropDef VFE_Prop_Furniture_2`
+- 1x `Could not resolve cross-reference: No Verse.BuildableDef named VFEPD_WoodenTallCabinet found to give to VFEProps.PropDef VFE_Prop_Furniture_7`
+- 1x `Could not resolve cross-reference: No Verse.BuildableDef named VFEPD_SteelVendingMachine found to give to VFEProps.PropDef VFE_Prop_Furniture_16`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VWE_Gun_Musket (wanter=disallowedThingDefs)`
+- 1x `Could not resolve cross-reference to Verse.ResearchProjectDef named VWE_SpecializedFirearms (wanter=prerequisites)`
+- 1x `Could not resolve cross-reference to Verse.ResearchProjectDef named VWE_DesignatedMarksmanRifle (wanter=prerequisites)`
+- 1x `Could not resolve cross-reference: No Verse.ThingDef named NightBellGasCloud found to give to Verse.ProjectileProperties Verse.ProjectileProperties`
+- 1x `Could not resolve cross-reference: No Verse.ThingDef named NightBellGasCloud found to give to RimWorld.CompProperties_Explosive RimWorld.CompProperties_Explosive`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_DeployableBarrier (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_Turret_FloorTurret (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_Turret_SentryGun (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_Turret_ChargeRailgunTurret (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VFES_Turret_EMPTurret (wanter=items)`
+- 1x `Could not resolve cross-reference to Verse.ResearchProjectDef named KitchenProps (wanter=researchPrerequisites)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VWE_Gun_Flintlock (wanter=disallowedThingDefs)`
+- 1x `Could not resolve cross-reference to Verse.ThingDef named VWE_Tool_Whip (wanter=disallowedThingDefs)`
+
+## Patches de XML que falharam (70)
+
+- 6x `[Vanilla Expanded - Royalty Patches - Start of stack trace]`
+- 4x `Could not find type named VFECore.PatchOperationToggableSequence from node <Operation Class="VFECore.PatchOperationToggableSequence"><enabled>True</enabled><mods><li>Vanilla Races Expanded - Sanguopha`
+- 4x `[Health and Skills Affect Stats - Start of stack trace]`
+- 4x `Attempted to use PatchOperation directly; patch will always fail`
+- 3x `[Vanilla Expanded - Royalty Patches] Patch operation Verse.PatchOperationReplace(Defs/RoyalTitleDef[defName="Knight" or defName="Praetor" or defName="Baron" or defName="Count" or @Name="BaseEmpireTitl`
+- 2x `XML error: <enabled>True</enabled> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enabled>True</enabled><mods><li>Vanilla R`
+- 2x `XML error: <enabled>False</enabled> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enabled>False</enabled><mods><li>Vanilla`
+- 2x `XML error: <operations><li Class="PatchOperationAdd"><xpath>/Defs/RoyalTitleDef[defName="Acolyte" or defName="Knight" or defName="Praetor" or defName="Baron" or defName="Count" or @Name="BaseEmpireTit`
+- 2x `[Better Void Touched - Start of stack trace]`
+- 2x `[Vanilla Expanded - Ideology Patches - Start of stack trace]`
+- 2x `[Better Void Touched] Patch operation Verse.PatchOperationRemove(/Defs/HediffDef[defName="VoidTouched"]/renderNodeProperties/li[anchorTag="RightEye"]/texPathFemale) failed`
+- 2x `[Architect Tab Tweaks] Patch operation Verse.PatchOperation failed`
+- 2x `[Vanilla Expanded - Royalty Patches] Patch operation Verse.PatchOperation failed`
+- 1x `XML error: <mods><li>Vanilla Races Expanded - Sanguophage</li></mods> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enable`
+- 1x `XML error: <label>move hemogen network items to the pipe networks tab</label> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"`
+- 1x `XML error: <operations><li Class="PatchOperationReplace"><xpath>/Defs/ThingDef[defName="VRE_HemogenPipe" or defName="VRE_UndergroundHemogenPipe" or defName="VRE_HemogenValve" or defName="VRE_HemogenVa`
+- 1x `XML error: <mods><li>Vanilla Helixien Gas Expanded</li></mods> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enabled>True<`
+- 1x `XML error: <label>move Helixien gas production, furniture, and temperature to those tabs</label> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperati`
+- 1x `XML error: <operations><li Class="PatchOperationReplace"><xpath>/Defs/ThingDef[defName="VHGE_GasCooler" or defName="VHGE_GasHeater"]/designationCategory</xpath><value><designationCategory>Temperature<`
+- 1x `XML error: <mods><li>Vanilla Cooking Expanded</li><li>Genetic Rim</li></mods> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"`
+- 1x `XML error: <label>Rat cheese acceptable by royals:</label> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enabled>False</en`
+- 1x `XML error: <label>Allow royals to use double fur bed:</label> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enabled>False<`
+- 1x `XML error: <mods><li>Vanilla Factions Expanded - Vikings</li></mods> doesn't correspond to any field in type PatchOperation. Context: <Operation Class="VFECore.PatchOperationToggableSequence"><enabled`
+- 1x `[More Relic Quests - Start of stack trace]`
+- 1x `[PawnsChooseResearch (Continued) - Start of stack trace]`
+- 1x `[Trauma Team Complete - Start of stack trace]`
+- 1x `[EGI Holograms and Projectors - Start of stack trace]`
+- 1x `[Fish is not poison! - Start of stack trace]`
+- 1x `[Life Lessons - Biology and Chemistry Patch - Start of stack trace]`
+- 1x `[Vanilla Mining Outpost Patch - Start of stack trace]`
+- 1x `[Health and Skills Affect Stats] Patch operation Verse.PatchOperationAdd(Defs/StatDef[defName = "VEF_MeleeAttackSpeedFactor"]) failed`
+- 1x `[Health and Skills Affect Stats] Patch operation Verse.PatchOperationAdd(Defs/StatDef[defName = "VEF_RangeAttackSpeedFactor"]) failed`
+- 1x `[Health and Skills Affect Stats] Patch operation Verse.PatchOperationAdd(Defs/StatDef[defName = "VEF_VerbCooldownFactor"]) failed`
+- 1x `[Health and Skills Affect Stats] Patch operation Verse.PatchOperationReplace(Defs/StatDef[defName = "VEF_VerbCooldownFactor"]/minValue) failed`
+- 1x `[More Relic Quests] Patch operation Verse.PatchOperationAdd(Defs/HediffDef[defName="Scaria"]/comps) failed`
+- 1x `[PawnsChooseResearch (Continued)] Patch operation Verse.PatchOperationSequence(count=1, lastFailedOperation=Verse.PatchOperationAdd(Defs/ResearchProjectDef[@Name="MedPodResearchProjectBase"]/modExtens`
+- 1x `[Trauma Team Complete] Patch operation Verse.PatchOperationAdd(Defs/ThingDef[thingClass="Building_CommsConsole" and not(@Abstract="True") and comps and not(comps/li[@Class="TraumaTeam.CompProperties_T`
+- 1x `[EGI Holograms and Projectors] Patch operation Verse.PatchOperationSequence(count=6, lastFailedOperation=Verse.PatchOperationReplace(//Defs/RoyalTitleDef[defName="VFEE_HighStellarch"]/throneRoomRequir`
+- 1x `[Fish is not poison!] Patch operation Verse.PatchOperationReplace(/Defs/ThingDef[@Name="VCEF_RawFishBase"]/statBases/FoodPoisonChanceFixedHuman/text()) failed`
+- 1x `[Life Lessons - Biology and Chemistry Patch] Patch operation Verse.PatchOperationSequence(count=8, lastFailedOperation=Verse.PatchOperationReplace(Defs/LifeLessons.ProficiencyDef[defName="Biology"]/vi`
+- 1x `[Vanilla Mining Outpost Patch] Patch operation Verse.PatchOperationFindMod(Gemstones, Jewelry) failed`
+- 1x `[Vanilla Expanded - Ideology Patches] Patch operation Verse.PatchOperationReplace(Defs/PreceptDef[defName="IdeoBuilding"]/buildingRoomRequirements/li[@Class="RoomRequirement_ThingCount"][thingDef="Col`
+- 1x `[Vanilla Expanded - Ideology Patches] Patch operation Verse.PatchOperationFindMod(Vanilla Furniture Expanded) failed`
+- 1x `[Vanilla Expanded - Royalty Patches] Patch operation Verse.PatchOperationReplace(Defs/RoyalTitleDef[defName="Praetor" or defName="Baron"]/throneRoomRequirements//li[@Class="RoomRequirement_ThingCount"`
+- 1x `[Vanilla Expanded - Royalty Patches] Patch operation Verse.PatchOperationReplace(Defs/RoyalTitleDef[defName="Count" or @Name="BaseEmpireTitleNPC"]/throneRoomRequirements//li[@Class="RoomRequirement_Th`
+- 1x `[Vanilla Expanded - Royalty Patches] Patch operation Verse.PatchOperationFindMod(Vanilla Furniture Expanded) failed`
+
+## Definições que não carregaram (mods antigos) (27)
+
+- 6x `Exception loading def from file Buildings_Furniture.xml: System.ArgumentException: Could not find type named VanillaFurnitureExpanded.CompProperties_RandomBuildingGraphic from node <li MayRequire="Van`
+- 4x `Exception loading def from file Storytellers.xml: System.ArgumentException: Could not find type named VanillaStorytellersExpanded.StorytellerDefExtension from node <li Class="VanillaStorytellersExpand`
+- 3x `Exception loading def from file Items.xml: System.ArgumentException: Could not find type named CompProperties_Reloadable from node <li Class="CompProperties_Reloadable"><maxCharges>2</maxCharges><ammo`
+- 2x `XML error: <hatRenderedFrontOfFace>true</hatRenderedFrontOfFace> doesn't correspond to any field in type ApparelProperties. Context: <apparel><tags><li>GF_Apparel</li><li>IndustrialBasic</li></tags><b`
+- 2x `XML error: <hatRenderedFrontOfFace>false</hatRenderedFrontOfFace> doesn't correspond to any field in type ApparelProperties. Context: <apparel><tags><li>GF_Apparel</li><li>IndustrialBasic</li></tags><`
+- 1x `Exception loading from System.Xml.XmlElement: System.MissingMethodException: Cannot dynamically create an instance of type 'System.String'. Reason: Uninitialized Strings cannot be created.`
+- 1x `F:\SteamLibrary\steamapps\workshop\content\294100\3245648283\Common\Mods\TabulaRasa\Defs\ChangelogDefs/GenderRatioGenes_port_changelog.xml: unknown parse failure`
+- 1x `Type forceDebugSpawnable is not a Def type or could not be found, in file Buildings.xml. Context: <forceDebugSpawnable>true</forceDebugSpawnable>`
+- 1x `XML error: <spawnLeavings>true</spawnLeavings> doesn't correspond to any field in type CompProperties_UseEffectDestroySelf. Context: <li Class="CompProperties_UseEffectDestroySelf"><delayTicks>120</de`
+- 1x `Could not find a type named VFECore.HediffComp_Phasing`
+- 1x `XML error: <causesNeed>Chemical_NightBell</causesNeed> doesn't correspond to any field in type HediffDef. Context: <HediffDef ParentName="AddictionBase"><defaultLabelColor>(1,0,0.5)</defaultLabelColor`
+- 1x `Could not find a type named OPToxic.OPToxicGas`
+- 1x `Exception loading def from file NightGasBase.xml: System.ArgumentException: Could not find type named OPToxic.OPToxicDefs from node <li Class="OPToxic.OPToxicDefs"><OPToxicHediff>NightGasExpos</OPToxi`
+- 1x `Could not find a type named VanillaStorytellersExpanded.ThoughtWorker_RaidRestlessness`
+- 1x `XML error: <vehicleMovementPermissions>DriverNeeded</vehicleMovementPermissions> doesn't correspond to any field in type VehicleDef. Context: <Vehicles.VehicleDef ParentName="VehiclePawn_Mechanical"><`
+
+## Verificação de código antigo (aviso de risco, não é erro em uso) (26)
+
+- 2x `Error in static constructor of HermaphroditeGene.Main: System.TypeInitializationException: The type initializer for 'HermaphroditeGene.Main' threw an exception.`
+- 1x `Error in Dubs Performance Analyzer, assembly name: PerformanceAnalyzer, method: VanillaProfilerMirror:Enter, exception: System.MissingMethodException: Method not found: 'UInt16 Waylith.Profiling.Profi`
+- 1x `Error in Style Station Mood Patch, assembly name: StyleStationMoodPatch, method: StyleStationPatchMod:DoSettingsWindowContents, exception: System.MissingMethodException: Method not found: 'UnityEngine`
+- 1x `Error in River Energy, assembly name: WPGTurbo, method: CompPowerPlantWPGTWater:PostDeSpawn, exception: System.MissingMethodException: Method not found: 'Void RimWorld.CompPowerPlant.PostDeSpawn(Verse`
+- 1x `Error in River Energy, assembly name: WPGTurbo, method: CompPowerPlantWPGTWaterSmoll:PostDeSpawn, exception: System.MissingMethodException: Method not found: 'Void RimWorld.CompPowerPlant.PostDeSpawn(`
+- 1x `Error in Passive Cover, assembly name: PassiveCover, method: Main:GetCoverCategory, exception: System.ArgumentOutOfRangeException: Token 0x0a000014 is not valid in the scope of module PassiveCover.dll`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: CureScaria:TestRunInt, exception: System.MissingMethodException: Method not found: 'Verse.Map RimWorld.QuestGen.QuestGen_Get.GetMap(`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: CureScaria:RunInt, exception: System.MissingMethodException: Method not found: 'Verse.Map RimWorld.QuestGen.QuestGen_Get.GetMap(Bool`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: PilgrimageDataStore:TryFindSiteTile, exception: System.MissingMethodException: Method not found: 'Boolean RimWorld.Planet.TileFinder`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: PilgrimageDataStore:RunInt, exception: System.MissingMethodException: Method not found: 'Verse.Map RimWorld.QuestGen.QuestGen_Get.Ge`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: AcceptDonation:Notify_GeneratedByQuestGen, exception: System.MissingMethodException: Method not found: 'Int32 RimWorld.Planet.WorldO`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: MaddenedThrumboQuest:TryFindSiteTile, exception: System.MissingMethodException: Method not found: 'Boolean RimWorld.Planet.TileFinde`
+- 1x `Error in More Relic Quests, assembly name: MoreRelicQuests, method: MaddenedThrumboQuest:RunInt, exception: System.MissingMethodException: Method not found: 'Verse.Map RimWorld.QuestGen.QuestGen_Get.G`
+- 1x `Error in Dungeon Pack, assembly name: DungeonPack, method: RealitybreakerEffect:DoEffect, exception: System.MissingMethodException: Method not found: 'System.Collections.Generic.List'1<Verse.Pawn> Ver`
+- 1x `Error in Dungeon Pack, assembly name: DungeonPack, method: OrbOfMadnessEffect:DoEffectOn, exception: System.MissingMethodException: Method not found: 'Boolean Verse.AI.MentalStateHandler.TryStartMenta`
+- 1x `Error in DoorAccelerator, assembly name: AutoDoorAccelerator, method: AutoDoorAcceleratorPlaceWorker:DrawGhost, exception: System.MissingMethodException: Method not found: 'Void Verse.GenDraw.DrawFiel`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Command_VerbTarget:ProcessInput, exception: System.MissingMethodException: Method not found: 'Void RimWorld.Targeter.BeginTargeting(RimWorld.ITargeti`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Building_BulletWeapon:CanShoot, exception: System.MissingMethodException: Method not found: 'Boolean Verse.Verb.TryFindShootLineFromTo(Verse.IntVec3,`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Building_BulletWeapon:dumpShells, exception: System.MissingMethodException: Method not found: 'Boolean Verse.GenPlace.TryPlaceThing(Verse.Thing, Vers`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Building_BulletWeapon:Draw, exception: System.MissingMethodException: Method not found: 'Void Verse.ThingWithComps.Draw()'.`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Verb_CRAM:TryCastShot, exception: System.MissingMethodException: Method not found: 'Boolean Verse.Verb.TryFindShootLineFromTo(Verse.IntVec3, Verse.Lo`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Building_BulletWeaponTop:TurretTopTick, exception: System.MissingMethodException: Method not found: 'Int32 Verse.Map.get_Tile()'.`
+- 1x `Error in C-RAM, assembly name: C-RAM_code, method: Building_BulletWeaponTop:get_TargetInSights, exception: System.MissingMethodException: Method not found: 'Int32 Verse.Map.get_Tile()'.`
+- 1x `Error in Auto-Transfer Shelves, assembly name: AutoTransferShelves, method: Building_LinkedStorage:TransferItems, exception: System.MissingMethodException: Method not found: 'Boolean Verse.GenPlace.Tr`
+- 1x `Error in Adjustable Psycast Cost, assembly name: Adjustable Psycast Cost, method: Adjustable_Psycast_Cost:DoSettingsWindowContents, exception: System.MissingMethodException: Method not found: 'UnityEn`
+
+## Assinaturas da Steam sem pasta (13)
+
+- 13x `Created WorkshopItem for 1195427067 but there is no folder for it.`
+
+## Texturas, sons e cabelos faltando (5)
+
+- 1x `HLR_Sword_Swing SubSound HLR_Sword_Swing_0 has no resolvedGrains.`
+- 1x `Shot_SniperRifle_AWM SubSound Shot_SniperRifle_AWM_0 has no resolvedGrains.`
+- 1x `The following HairDefs have misconfigured texPaths or missing textures: AK_Hair_EyjafjallaHvitAskaPicnicBeforeLongTrip (from [MIS] - FacelessHair Patch), AK_Hair_Alina (from [MIS] - FacelessHair Patch`
+- 1x `Shot_SniperRifle_AWM (mod Sniper Rifle - AWM) sound is missing resolved grains and will not work properly.`
+- 1x `HLR_Sword_Swing (mod Hyper Light Rim) sound is missing resolved grains and will not work properly.`
+
+## Mods que falham ao iniciar (Hermaphrodite, RescueGoodwill, Survival Tools, Better Log, EdB, Melee Animation, AlienRace) (13)
+
+- 3x `Survival Tools: unexpected construction work action Void <MakeNewToils>b__1(Int32); wear hook was not applied.`
+- 2x `RescueGoodwillFix: ExitMap function doesn't have expected number of instructions. Maybe the devs fixed the issue and this mod is no longer necessary? $basics$`
+- 2x `RescueGoodwillFix: Mod disabled so that nothing breaks.`
+- 1x `Better Log encountered an exception while trying to patch static System.Void Verse.Log::Notify_MessageReceivedThreadedInternal(System.String msg, System.String stackTrace, UnityEngine.LogType type) wi`
+- 1x `Failed to patch EdB.PrepareCarefully.PanelAppearance: System.Exception: Parameter "customPawn" not found in System.Single EdB.PrepareCarefully.PanelAppearance::DrawColorSelectorForPawnLayer(EdB.Prepar`
+- 1x `Survival Tools: unexpected construction work action Void <MakeNewToils>b__1(); wear hook was not applied.`
+- 1x `[Loading Progress] Could not execute post-long-event action AlienRace.ThingDef_AlienRace.ResolveReferences from 'Humanoid Alien Races' (erdelf.HumanoidAlienRaces), working on content from 'MoeLotl Rac`
+- 1x `[MeleeAnim] Failed to find item def for 'PBF_ThingDef_Weapon_VWEL_LaserSword' of type 'PersonaBondForge.ThingDef_Weapon'. Tweak will not be registered.`
+- 1x `[MeleeAnim] Unexpected failure to register.`
+
+## Outros (1)
+
+- 1x `List of thoughts affected by distressed trait includes non-memory thoughts: ButcheredHumanlikeCorpseOpinion, AteRawHumanlikeMeat`
+
+## Avisos (997)
+
+- 616x `Hologram shader not supported, using MoteGlow`
+- 7x `(Eccentric Projectiles) Found more than one call to DrawEquipmentAiming in DrawEquipmentAndApparelExtras. This is most likely due to another mod, and may result in unpredictable behavior.`
+- 5x `NQoL [W] - Potentially harmful type or method detected: 'Verse.Log.Error' has patches: 'Prefix' (Destructive prefix) from class: 'Log_Error_Patch' from mod: '0ModSettingsFramework' / 'oskarpotocki.van`
+- 4x `Parsed 0.5 as int.`
+- 4x `Angle difference 0 is within epsilon; recommend adjusting visibility tweak`
+- 3x `[VPE] Failed to find psycast for psytrainer called VPE_Ruin (old name: Ruin)`
+- 3x `[VPE] Failed to find psycast for psytrainer called VPE_ShadowStep (old name: ShadowStep)`
+- 3x `[VPE] Failed to find psycast for psytrainer called VPE_VertigoPulse (old name: VertigoPulse)`
+- 3x `[VPE] Failed to find psycast for psytrainer called VPE_Stormfall (old name: Stormfall)`
+- 2x `Could not resolve cross-reference: No Verse.SoundDef named C_Impact_ShotgunCasingImpact found to give to Verse.FleckDef Mote_SDSShell (using undefined sound instead)`
+- 2x `[Cherry Picker] Could not find VFECore.AbilitiesAbilityDef`
+- 2x `[Realistic Planets] Could not find values to replace in Worldbuilder`
+- 2x `Transmog: Failed to find pattern in PawnRenderUtility.DrawEquipmentAndApparelExtras. The mod may not work as expected.`
+- 2x `Transmog: Failed to find pattern in <GetDynamicNodes>d__3.MoveNext. The mod may not work as expected.`
+- 1x `[General] [Loader Message] windows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.`
+- 1x `[General] [Loader Message] Removing layer VK_LAYER_OBS_HOOK (C:\ProgramData\obs-studio-hook\obs-vulkan32.json) because it is a duplicate of VK_LAYER_OBS_HOOK (C:\ProgramData\obs-studio-hook\obs-vulkan`
+- 1x `Mod Correcoes Locais (local) dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod Desgaste de Armas (local) dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod Pesquisa Sem Janela (local) dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod Psychology Sem Aviso (local) dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod While You're Up/顺路搬运 dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod Raycast Lighting - Light Height Patcher dependency (Lexif.RaycastLighting) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod Raycast Lighting - Light Height Patcher dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Mod More Relic Quests has a dependency (Ludeon.RimWorld.Ideology) with empty display name.`
+- 1x `Mod Life Lessons - Biology and Chemistry Patch dependency (GhostData.lifelessons) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified.`
+- 1x `Asset pack F:\SteamLibrary\steamapps\workshop\content\294100\3861468588\Assets.zip could not be opened and will be ignored: The pack's manifest is damaged`
+- 1x `Exception reading GenderRatioGenes_port_changelog.xml as XML: System.Xml.XmlException: An error occurred while parsing EntityName. Line 226, position 28.`
+- 1x `Pathfinding Framework: AddTagsToTerrainDefs could not find these TerrainDefs: RG_Lava`
+- 1x `NQoL [W] - Failed to remove the 'Refuelable' comp from 'PassiveCooler'! Is there an overlapping mod? (NiilosQoL_Settings_No_Fuel_Coolers)`
+- 1x `NQoL [W] - Failed to change the 'fuelConsumptionRate' of campfires to 0! Is there an overlapping mod? (NiilosQoL_Settings_No_Fuel_Campfires)`
+- 1x `NQoL [W] - Failed to change the 'fuelConsumptionPerTickInRain' of campfires to 0! Is there an overlapping mod? (NiilosQoL_Settings_No_Fuel_Campfires)`
+- 1x `NQoL [W] - Tried to fix the 'TableButcher' 'shaderType' but it was already fixed! (NQoL_S_FixMasking)`
+- 1x `NQoL [W] - Failed to find any 'CompEggLayer' comps to patch! You may have an overlapping mod active! (NQoL_S_Optimize_EggLaying)`
+- 1x `NQoL [W] - Did not find any 'GroundPenetratingScanner's to group! (NiilosQoL_Settings_Group_Scanners)`
+- 1x `NQoL [W] - Failed to group: 'ToolCabinet'! - Was it missing, already grouped or made stuffable? (NiilosQoL_Settings_Group_Linkables)`
+- 1x `NQoL Notice - Perspective: Trees | Niilo's QoL - Have overlapping functionality! - Render trees above pawns.`
+- 1x `NQoL Notice - Realistic Rooms Rewritten | Niilo's QoL - Have overlapping functionality! - Room size requirements.`
+- 1x `NQoL Notice - Better Vanilla Masking | Niilo's QoL - Have overlapping functionality! - Fix some vanilla texture masks.`
+- 1x `NQoL Notice - Tweaks Galore | Niilo's QoL - Have overlapping functionality! - Skilled stonecutting, No torch refuel, Deconstruct return %, Non flammable metals, Infestations blocked by some floor type`
+- 1x `NQoL [W] - No Lazy Doctors | Niilo's QoL | Have overlapping functionality! (NiilosQoL_Settings_Work_Doctor_Emergency_Tend)`
+- 1x `Tried to use an uninitialized DefOf of type TerrainDefOf. DefOfs are initialized right after all defs all loaded. Uninitialized DefOfs will return only nulls. (hint: don't use DefOfs as default field `
+- 1x `Key binding conflict: MainTab_LLLearning and TakeScreenshot are both bound to F10.`
+- 1x `Key binding conflict: MainTab_kNumbersOverviewTab and OpenMapSearch are both bound to Z.`
+- 1x `Key binding conflict: OpenMapSearch and MainTab_kNumbersOverviewTab are both bound to Z.`
+- 1x `Key binding conflict: TakeScreenshot and MainTab_LLLearning are both bound to F10.`
+- 1x `Tried to load duplicate UnityEngine.Texture2D with path: FilesystemFile [F:\SteamLibrary\steamapps\workshop\content\294100\3824848755\Textures\teleporter.psd], Length 101383 and internal path: telepor`
+- 1x `[Architecture of the Rim] Kategorie 'Eaves' nicht gefunden, die Darstellung bleibt unveraendert.`
+- 1x `FactionDef Insect must have at least one pawnGroupMaker with kindDef 'Peaceful', or 'permanentEnemy', 'isPlayer' or 'hidden' should be set to true. Otherwise no guests from this faction will arrive. T`
+- 1x `Translation data for language English has 79 errors. Generate translation report for more info.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Cybertech bionic: Bionic replacements. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Armored mechtech: Mechtech. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Tough mechtech: Mechtech. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Recovery mechtech: Mechtech. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Psychic mechtech: Mechtech. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Crystallization: Electricity. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Quantum Stockpiles: Electricity. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Artilleron: Militor. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Grand sorcery: Arcane secrets. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Chemfuel lights: Furniture. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Gene processor: Microelectronics. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for C-RAM: Microelectronics. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Fluid heat exchange: Plumbing. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Staff of divine judgement: Divine order equipment. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Reinforced glass: Electricity. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Biotic overdrive: Genetic modification. Removing.`
+- 1x `[ResearchTree]: 	redundant prerequisites for Heavy bridges: Carpentry. Removing.`
+- 1x `[ResearchTree]: 	PrimitiveModifications has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	MechtechModifications has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_BionicTech_Ultratech has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_BionicTech_Mechtech has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_BionicTech_SpecializedMechtech has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_BionicTech_ScarsHealing has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_AnimalBionicTech_Ultratech has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_AnimalBionicTech_Mechtech has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_XenotypesAndGenes_SerumLab has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `[ResearchTree]: 	WVC_MechanoidlBionicTech_TierIII has a lower techlevel than (one of) it's prerequisites, increasing.`
+- 1x `Transmog: Failed to find pattern in PawnRenderTree.AdjustParms. The mod may not work as expected.`
+- 1x `AssetBundle 'shader': shader 'Custom/Hologram' can't be used (no Vulkan variant in this bundle and no adjacent Linux bundle beside it), it draws with the engine default.`
+- 1x `hideFlags (Object.cs:193): Stub! You may not get expected results!`
+- 1x `[Map Preview v1.13.3] Detected potential conflict: The mod "Custom Quest Framework" (QF_Patch) adds a destructive patch that will likely override or break some functionality of Map Preview.`
+- 1x `[Geological Landforms v1.8.1] Detected potential conflict: The mod "Custom Quest Framework" (QF_Patch) adds a destructive patch that will likely override or break some functionality of Geological Land`
+- 1x `[ilyvion.loadingprogress] Patches on methods annotated as Obsolete were detected by HugsLib: HarmonyLib.Harmony.PatchAll, HarmonyLib.Harmony.PatchAllUncategorized, HarmonyLib.Harmony.PatchCategory, Ha`
+- 1x `[mehni.rimworld.pickupandhaul.main] Patches on methods annotated as Obsolete were detected by HugsLib: RimWorld.Mineable.TrySpawnYield`
+- 1x `[com.cyanobot.cyanobotsgenes] Patches on methods annotated as Obsolete were detected by HugsLib: RimWorld.QuestGen.QuestNode_Root_RefugeePodCrash_Baby.SendLetter`
+- 1x `[Un-Limited Reborn] Legacy template skipped: GenderRatioGenes_port_changelog.xml: An error occurred while parsing EntityName. Line 226, position 28.`
+- 1x `[Loading Progress] ResearchPal.Profiler.Start from ResearchPal 1.6 - Temp called DeepProfiler.Start without a label. This is a mistake in the code making the call: it should always pass a label naming`
+- 1x `NQoL [W] - Mod: 'SF Grim Reality' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Better Log - Fix your errors' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Adaptive Storage Framework' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: '[CAT] Show Hair With Hats or Hide All Hats' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: '[FSF] Better Camp Loot' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: '[MIS] - FacelessHair Patch' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: '[PL] Trading Spot' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Accele-potatoes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Adaptive Primitive Storage' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Adaptive Simple Storage' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Adjustable Psycast Cost' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Advanced Moisture Pump (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Ambient Rim' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Auto-Cut Blight - 1.6' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Auto-Transfer Shelves' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5'`
+- 1x `NQoL [W] - Mod: 'Bandwidth Enhancer' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Beautiful Outdoors' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Better GC: Mothballed and World Pawns' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Better Pawn Control' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Better Relationship Value (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Better Vanilla Masking' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Better Workbench Management' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Blueprints Forked - 1.6' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Potentially harmful type or method detected: 'Verse.Log.Warning' has patches: 'Prefix, IsKnownGenevaAchievementsWarning, IsAssemblyInLoadedMods' (Destructive prefix) from class: 'SuppressOr`
+- 1x `NQoL [W] - Mod: 'Bottom Left Portrait' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Boundary Training' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Brrrt' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Bulk Smelting (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'C-RAM' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Caravan Speed Upgrades (forzado)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Chicken Nests' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Colony Manager Fork' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Compatible-Like Body | Children' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Connected Shelves' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Cuter Biotech Cat/Dog Ear Replacer' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Deterioation Rate Configurer' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Dinefuls Counter Genes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Djeeshka's CMT Retexture' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Docworld Vanilla Props Expended Continued' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3'`
+- 1x `NQoL [W] - Mod: 'DoorAccelerator' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Dungeon Pack' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Dynamic Diplomacy - Continued' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Dynamic's Traits' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'ED-EnhancedOptions [1.4-1.6]' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'EdB Prepare Carefully' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Efficient Utilities (Port)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'El's Archeology' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Endless Energy' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'EverythingTable' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Extra Explosion Effects' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Faster Biosculpter Pod' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Female Apparel for Beautiful Bodies (No PowerArmors)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Fix Styled Blueprints' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Force Rest' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Futuristic Plants' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'GardenCloche - Automatic Hydroponic' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Genetically Engineered Plants 1.1+' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Gideon's Quality Surgeon Reborn' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Girls' frontline Apparel Pack （汉化整合版）少女前线人物服装与发型模组' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Glass+Lights' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'God Implants' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5'`
+- 1x `NQoL [W] - Mod: 'Gradient Hair' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'GroThing' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Growth Speed Makes Sense Now' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Health and Skills Affect Stats' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Hermaphrodite Gene Continued' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Hidden Eyes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Hunter Mechanoid' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Hyper Light Rim' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Improved Need Indicator' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Improved Void Touched Fork' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Infinite apparel durability' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Infinite Refuelables' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Infinite Reinforce' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Infinite Torches' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Integrated Genes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Interception Tweaks' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Invisible Conduit Continued' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Item Teleporter' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'KEP Weapons - Toxic (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Life Lessons: Patches' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Lighting Control' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Linked Planters' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Magic Framework' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Manual Lovin Unofficial' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Material Filter' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Mechanoid Modifications' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'MendAndRecycle' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Mod Error Checker' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Moonlight' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'More Relic Quests' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'More Traits (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Nano Repair Tech' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'NeutroamineDistiller' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'NightBell' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'No Laggy Bed' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'No Lazy Doctors' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'No lower Psyfocus limit' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'No Natural Psyfocus Decrease' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'No Random Relations' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Noobert Nebulous - Vidtuber (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Not My Fault' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Numbers' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Op Trait' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3'`
+- 1x `NQoL [W] - Mod: 'Paimon Hair' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Pandora's Framework' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Potentially harmful type or method detected: 'Verse.Log.Warning' has patches: 'Prefix' (Destructive prefix) from class: 'Log_Warning_Patch' from mod: 'EncounterFramework' / 'blackmarket420.`
+- 1x `NQoL [W] - Mod: 'Paramedic Can Repair' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Parry Galore' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Passive Cover' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Pathfinding Avoidance' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Pawn Target Fix' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Perspective: Paths (unlisted)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Perspective: Trees' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Power++' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Psychic Bond Tweaks' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Psychic Shackle' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Psysword' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Quality Cooldown' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Quality Expanded [1.4+ Fork]' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Quiet Instruments' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'RealDeathless' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Realistic Planets 1.6' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Red's Performance Fixes (aka. Comp EggLayer Fix)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'RescueGoodwillFix' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Research Reinvented' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'ResearchPal 1.6 - Temp' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Roo's Royalty Hairstyles' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'RT Solar Flare Shield' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Safe Temperature' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Scrollable Genelist' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Sensible Bed Ownership' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Show All Modifiable Body Parts' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Simple FX: Splashes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Simple sidearms' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Simple Utilities: Fridge' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Smart Farming' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Sniper Rifle - AWM' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3'`
+- 1x `NQoL [W] - Mod: 'SRTS Expanded - Smaller Sprites' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Stackable Chunks' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Standalone Hot Spring' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Steve's Doors' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Style Station Mood Patch' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3'`
+- 1x `NQoL [W] - Mod: 'Super Multi-Analyzer' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'The Harvest' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Thick Wall Insulates' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Toggleable Overlays' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Toggleable Readouts' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Toggleable Shields' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Trader ships' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Trait Slots Plus' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Transmog (Fork)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Turret Does Not Consume Ammo' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5'`
+- 1x `NQoL [W] - Mod: 'TY Female Faces' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.2, 1.1, 1.0, 0.19'`
+- 1x `NQoL [W] - Mod: 'TY Slender Female Body' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3, 1.2, 1.1, 1.0, 0.19'`
+- 1x `NQoL [W] - Mod: 'UI Retexture' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Universal Trade Hub (continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Unlimited Mechanitor Command Range' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Urbworld Weaponry SDS' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Use Best Materials' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'USE Do Not Drop Weapon' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Ushankas Luciferium Expansion' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'VAE Handwear and Footwear Addon' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'VAE Handwear and Footwear Addon Updooted' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Van's Retexture : Deep storage MeathookHampers' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Vanilla Outposts Expanded - Factory Add-On' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Vanilla Storytellers Expanded - Diego Industrial' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Vanilla Storytellers Expanded - Empress Evil' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Vanilla Storytellers Expanded - Freya Fierce' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Vanilla Storytellers Expanded - Maynard Medieval' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Vanilla Storytellers Expanded - Neron Neolithic' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Variety Matters Redux' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Veinminer R1.1' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Verbose-Forked' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Villages:Homes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Wolf Cape' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: '[FSF] Efficient Utilities' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: '[FSF] Improved Vanometric Power Cells' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: '[LYN] VRE Highmate Feline Ears Use Hair Color' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Adaptive Trash Storage' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5'`
+- 1x `NQoL [W] - Mod: 'Aerocraft Framework - Retextured' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Architect Tab Tweaks' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Ascended Gestalt Core' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Brrrt-Retexturrrre' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Craft with Color' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Eccentric Tech - Defense Grid' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Eccentric Tech - Foxy's Armory 2.0' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'EGI Holograms and Projectors' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Get Rimped - Gym Equipment - Pumped Up' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Jelano retexture - RPG Style Inventory' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Life Lessons' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'MF Vanilla' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Move Stuff into Adaptive Storage Category' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'No Reasons To Avoid Mothballing' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'S.U: Fridge (Adaptive Storage Patch)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'SRTS Expanded (continued) - Ship Categorizer' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Vanilla Solar Shield Retexture' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Wall Vitals Monitor (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: '[NL] Compatible Body 2' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: '[WYD] Little Storage 2 Resumed' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Appliances Expanded' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Consciousness affects more!' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Eccentric Extras - Signature Weapons' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Fish is not poison!' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'GarlicSauce's Advanced Deep Drill (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Imperial Functionality' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Life Lessons - Biology and Chemistry Patch' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Little Storage 2' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Persona Bond Forge' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Psychic Sensitivity Affects More (VPE)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Simple FX: Smoke' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Stuffable Tool Cabinets' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Vanilla Furniture Expanded Pack' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Vanilla Psycasts Expanded Hediff Fix' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Yayo's Animation (Continued)' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: '[NL] Realistic Body' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Jelano Retexture - Vanilla Outposts' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4'`
+- 1x `NQoL [W] - Mod: 'Mighty Persona Bond Forge Patch Mod' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'MoeLotl Race' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Nals Facial Animation for HAR' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.3, 1.2'`
+- 1x `NQoL [W] - Mod: 'Passion On Level Up' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Scattered Flames' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'WVC - Ultra Expansion II' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Better Storyteller Descriptors' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'MoeLotl Facial Animation' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Progression: Aesthetics Lite' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6'`
+- 1x `NQoL [W] - Mod: 'Simple Automation' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'UI Not Included: Customizable UI Overhaul' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Vanilla Expanded - Ideology Patches' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Bionic icons' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Custom Honey Badger' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Garbage Truck' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'No Archotech Genetics Eyes' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5'`
+- 1x `NQoL [W] - Mod: 'Progression: Aesthetics' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'UI Not Included: Numbers Addon' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3'`
+- 1x `NQoL [W] - Mod: 'Vanilla Expanded - Royalty Patches' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'WVC - Tweaks and Patches' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'Replace Stuff Mod Compatibility' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1, 1.0'`
+- 1x `NQoL [W] - Mod: 'Van's Retexture : Melee Weapons' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4'`
+- 1x `NQoL [W] - Mod: 'VFME - Caravan Packs!' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2, 1.1'`
+- 1x `NQoL [W] - Mod: 'Performance Optimizer' is not compatible with the current RimWorld version: '1.7' Supported versions: '1.6, 1.5, 1.4, 1.3, 1.2'`
+- 1x `[MeleeAnim] Potential patch conflicts (61):`
+- 1x `[MeleeAnim] `
+- 1x `[MeleeAnim] van.datools 'Dark Ages : Medieval Tools' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] ellit.archeology 'El's Archeology' has 2 missing weapon tweak data.`
+- 1x `[MeleeAnim] ululu.hyperlightrim 'Hyper Light Rim' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] zal.keptoxic 'KEP Weapons - Toxic (Continued)' has 6 missing weapon tweak data.`
+- 1x `[MeleeAnim] mlie.metalrimrising 'Metal Rim Rising (Continued)' has 4 missing weapon tweak data.`
+- 1x `[MeleeAnim] mlie.reinforcedmechanoid2 'Reinforced Mechanoid 2 (Continued)' has 3 missing weapon tweak data.`
+- 1x `[MeleeAnim] zal.survivaltools 'Survival Tools (Continued)' has 8 missing weapon tweak data.`
+- 1x `[MeleeAnim] mlie.dungeonpack 'Dungeon Pack (Continued)' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] mlie.firewarden 'Fire Warden (Continued)' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] oracle.mfvanilla 'MF Vanilla' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] sirvan.mwretextured 'Van's Retexture : Melee Weapons' has 3 missing weapon tweak data.`
+- 1x `[MeleeAnim] vanillaexpanded.vtexe 'Vanilla Textures Expanded' has 3 missing weapon tweak data.`
+- 1x `[MeleeAnim] tw.tangs.retexture.weapons '[TW1.7]堂丸贴图重置~武器 TangW's~Retexture~Weapons' has 3 missing weapon tweak data.`
+- 1x `[MeleeAnim] ludeon.rimworld 'Core' has 3 missing weapon tweak data.`
+- 1x `[MeleeAnim] biomesteam.biomescaverns 'Biomes! Caverns' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] hentailoliteam.axolotl 'MoeLotl Race' has 9 missing weapon tweak data.`
+- 1x `[MeleeAnim] vanillaexpanded.vgeneticse 'Vanilla Genetics Expanded' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] ssulunge.kijinrace3 'Kijin Race 3.0' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] hye.nto '[HYE] Nanotech Overpower' has 2 missing weapon tweak data.`
+- 1x `[MeleeAnim] vanillaexpanded.vwel 'Vanilla Weapons Expanded - Laser' has 1 missing weapon tweak data.`
+- 1x `[MeleeAnim] zal.archotechweaponry 'Archotech Weaponry (Continued)' has 2 missing weapon tweak data.`
+- 1x `[MeleeAnim] zal.morearchotechgarbage 'More Archotech Garbage (Continued)' has 1 missing weapon tweak data.`
+- 1x `Could not resolve reference to object with loadID Gene_0 of type Verse.Gene. Was it compressed away, destroyed, had no ID number, or not saved/loaded right? curParent=Verse.Gene curPathRelToParent=`
+- 1x `SkipdoorPathing: DoNotAvoidFire's ProcessIgnoreFire method not found.`

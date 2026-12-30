@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModsConfigData>
+  <version>1.7.5041 rev1065</version>
+  <activeMods>
+    <li>ludeon.rimworld</li>
+    <li>mehni.pickupandhaul</li>
+    <li>ogliss.thewhitecrayon.quarry</li>
+    <li>automatic.autocleaner</li>
+    <li>legodude17.autopriorities</li>
+    <li>scpchemfuel.appliances</li>
+    <li>savestoragesettings.kv.rw</li>
+    <li>moretraitslots.kv.rw</li>
+    <li>rimfridge.kv.rw</li>
+    <li>adaptive.storage.neolithic</li>
+    <li>pathfinding.framework</li>
+    <li>syrchalis.processor.framework</li>
+    <li>rabiosus.smartpistol</li>
+    <li>ctrlaltfunk.vpeselfcastpluspatch</li>
+    <li>owlchemist.cherrypicker</li>
+    <li>rw.mod.simplestairs</li>
+    <li>koth.realisticplanets1.6</li>
+    <li>mlie.reinforcedmechanoid2</li>
+    <li>mlie.waterfreezes</li>
+    <li>babylettuce.growingzone</li>
+    <li>fluffy.animaltab</li>
+    <li>mlie.regrowthextinctanimals</li>
+    <li>unlimitedhugs.allowtool</li>
+    <li>unlimitedhugs.hugslib</li>
+  </activeMods>
+  <knownExpansions />
+</ModsConfigData>
