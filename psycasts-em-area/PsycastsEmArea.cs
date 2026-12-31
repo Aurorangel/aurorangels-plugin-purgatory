@@ -72,8 +72,10 @@ namespace PsycastsEmArea
         protected List<Thing> InArea(IntVec3 center)
         {
             var map = pawn.Map;
-            return GenRadial.RadialDistinctThingsAround(center, map, GetRadiusForPawn(), true)
-                .Where(t => !t.Position.Fogged(map) && Affects(t)).ToList();
+            var near = GenRadial.RadialDistinctThingsAround(center, map, GetRadiusForPawn(), true)
+                .Where(t => !t.Position.Fogged(map)).ToList();
+            // Livros na estante não ficam no mapa, ficam dentro dela.
+            return near.Concat(near.OfType<Building_Bookcase>().SelectMany(b => b.HeldBooks)).Where(Affects).ToList();
         }
 
         public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
@@ -96,6 +98,9 @@ namespace PsycastsEmArea
             var found = map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver)
                 .Where(t => t.Spawned && t.IsInValidStorage() && !t.IsForbidden(caster) && !t.Position.Fogged(map) && Wants(t))
                 .Select(t => t.Position).ToList();
+            foreach (var bookcase in map.listerBuildings.AllBuildingsColonistOfClass<Building_Bookcase>())
+                if (!bookcase.IsForbidden(caster) && !bookcase.Position.Fogged(map))
+                    found.AddRange(bookcase.HeldBooks.Where(Wants).Select(_ => bookcase.Position));
             if (found.Count == 0) return false;
 
             float r2 = GetRadiusForPawn() * GetRadiusForPawn();
@@ -178,11 +183,19 @@ namespace PsycastsEmArea
 
         protected override string NothingText => "VPE.QualityTooHigh".Translate(Max.GetLabel());
 
+        // Livros: só com o Enchant Quality Plus, que guarda o título e reescala os bônus quando a qualidade sobe.
+        private static readonly MethodInfo SaveBook = GenTypes
+            .GetTypeInAnyAssembly("EnchantQualityPlus.Technomancer.BookContentHelper")?.GetMethod("SaveBookContent");
+        private static readonly FieldInfo BookOption = GenTypes
+            .GetTypeInAnyAssembly("EnchantQualityPlus.Settings")?.GetField("AllowBookTargeting");
+
+        private static bool BooksAllowed => SaveBook != null && (BookOption == null || (bool)BookOption.GetValue(null));
+
         private CompQuality Upgradable(Thing t)
         {
             if (t.def.category != ThingCategory.Item) return null;
             var inner = t.GetInnerIfMinified();
-            if (inner is Book || (S.onlyWeapons && !inner.def.IsRangedWeapon && !inner.def.IsMeleeWeapon)) return null;
+            if ((inner is Book && !BooksAllowed) || (S.onlyWeapons && !inner.def.IsRangedWeapon && !inner.def.IsMeleeWeapon)) return null;
             var q = inner.TryGetComp<CompQuality>();
             return q != null && q.Quality < Max ? q : null;
         }
@@ -198,8 +211,14 @@ namespace PsycastsEmArea
             {
                 var q = Upgradable(t);
                 if (q == null) continue;
-                q.SetQuality(q.Quality + 1, ArtGenerationContext.Colony);
-                for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(t.TrueCenter(), pawn.Map);
+                if (t.GetInnerIfMinified() is Book book)
+                {
+                    SaveBook.Invoke(null, new object[] { book, q.Quality });
+                    q.SetQuality(q.Quality + 1, null);
+                }
+                else q.SetQuality(q.Quality + 1, ArtGenerationContext.Colony);
+                var spark = t.Spawned ? t.TrueCenter() : t.PositionHeld.ToVector3Shifted();
+                for (int i = 0; i < 4; i++) FleckMaker.ThrowMicroSparks(spark, pawn.Map);
             }
         }
     }
