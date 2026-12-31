@@ -53,9 +53,21 @@ namespace CorrecoesMenus
     // Life Lessons: o aluno sai quando completa a proficiencia daquela aula.
     static class SaidaDaAula
     {
-        public static void Aplicar() =>
+        public static void Aplicar()
+        {
+            // Sem isto o proprio mod chamaria o aluno de volta (trabalho "rejoin class").
+            Inicio.H.Patch(AccessTools.Method(typeof(LifeLessons.WorkGiver_RejoinClass), "HasJobOnThing"),
+                postfix: Inicio.M(typeof(SaidaDaAula), nameof(NaoVoltar)));
             Inicio.H.Patch(AccessTools.Method(typeof(LifeLessons.LordJob_AttendClass), "LordJobTick"),
                 postfix: Inicio.M(typeof(SaidaDaAula), nameof(Depois)));
+        }
+
+        static void NaoVoltar(Pawn pawn, Thing t, ref bool __result)
+        {
+            if (__result && t.TryGetComp<LifeLessons.TeachingManagerComp>()?.ActiveClass?.LordJob is LifeLessons.LordJob_AttendClass aula
+                && aula.teachingProficiency != null && Aprendeu(pawn, aula.teachingProficiency))
+                __result = false;
+        }
 
         static bool Aprendeu(Pawn p, LifeLessons.ProficiencyDef def) =>
             p.TryGetComp<LifeLessons.ProficiencyComp>()?.CompletedProficiencies.Contains(def) == true;
@@ -76,8 +88,9 @@ namespace CorrecoesMenus
                 Messages.Message(p.LabelShortCap + Txt.T(" learned ", " aprendeu ") + def.label + Txt.T(" and left the class.", " e saiu da aula."),
                     p, MessageTypeDefOf.SilentInput, historical: false);
             }
-            // Ninguem mais para aprender: a professora nao fica sozinha.
-            if (saem.Count > 0 && alunos.All(p => Aprendeu(p, def)))
+            // Nenhum aluno na aula pode aprender mais nada dela: encerra, para quem ensina nao ficar ate o fim.
+            // Conta so quem esta na aula; matriculado ausente ou sem pre-requisito nao segura a turma.
+            if (!lord.ownedPawns.Any(p => alunos.Contains(p) && p.TryGetComp<LifeLessons.ProficiencyComp>()?.CanLearn(def) == true))
                 Find.SignalManager.SendSignal(new Signal(__instance.CancelSignal));
         }
     }
@@ -152,6 +165,7 @@ namespace CorrecoesMenus
     {
         static Pawn atual;
         static bool trocou;
+        static int fileiras;
 
         public static void Aplicar()
         {
@@ -168,13 +182,18 @@ namespace CorrecoesMenus
 
         static IEnumerable<CodeInstruction> Trocar(IEnumerable<CodeInstruction> codigo)
         {
+            fileiras = 0;
             foreach (var c in codigo)
             {
                 if (c.opcode == OpCodes.Call && c.operand is MethodInfo m && m.Name == "DrawElementStack"
                     && m.IsGenericMethod && m.GetGenericArguments()[0] == typeof(GenUI.AnonymousStackElement))
                 {
-                    c.operand = AccessTools.Method(typeof(IconePioneering), nameof(Fileira));
-                    trocou = true;
+                    // So a segunda fileira (a da cor favorita); a primeira e a da descricao.
+                    if (++fileiras == 2)
+                    {
+                        c.operand = AccessTools.Method(typeof(IconePioneering), nameof(Fileira));
+                        trocou = true;
+                    }
                 }
                 yield return c;
             }
@@ -244,8 +263,10 @@ namespace CorrecoesMenus
 
     class JanelaPsycasts : Window
     {
-        const float Lado = 75f, Vao = 6f;
-        const int Colunas = 6;
+        // Miniaturas, como os botoes encolhidos do proprio jogo; o nome aparece ao passar o mouse.
+        const float Lado = 36f, Vao = 4f;
+        const int Colunas = 8;
+        const float Topo = 26f;
         readonly Pawn pawn;
         int linhas = 1;
 
@@ -255,13 +276,15 @@ namespace CorrecoesMenus
             doCloseX = true;
             draggable = true;
             preventCameraMotion = false;
-            closeOnClickedOutside = true;
             absorbInputAroundWindow = false;
             linhas = Mathf.Max(1, Mathf.CeilToInt(Botoes().Count / (float)Colunas));
         }
 
+        protected override float Margin => 8f;
+
+        // +16 para a barra de rolagem.
         public override Vector2 InitialSize =>
-            new Vector2(Colunas * (Lado + Vao) + Margin * 2, Mathf.Min(linhas * (Lado + Vao) + 40f + Margin * 2, UI.screenHeight - 200f));
+            new Vector2(Colunas * (Lado + Vao) + 16f + Margin * 2, Mathf.Min(linhas * (Lado + Vao) + Topo + Margin * 2, UI.screenHeight - 200f));
 
         protected override void SetInitialSizeAndPosition()
         {
@@ -280,15 +303,15 @@ namespace CorrecoesMenus
         {
             if (Find.Selector.SingleSelectedThing != pawn) { Close(); return; }
             Text.Font = GameFont.Small;
-            Widgets.Label(new Rect(0f, 0f, inRect.width - 30f, 30f), "Psycasts: " + pawn.LabelShortCap);
+            Widgets.Label(new Rect(0f, 0f, inRect.width - 24f, Topo), pawn.LabelShortCap);
             var botoes = Botoes();
-            var area = new Rect(0f, 36f, inRect.width, inRect.height - 36f);
+            var area = new Rect(0f, Topo, inRect.width, inRect.height - Topo);
             var conteudo = new Rect(0f, 0f, area.width - 16f, Mathf.CeilToInt(botoes.Count / (float)Colunas) * (Lado + Vao));
             Widgets.BeginScrollView(area, ref rolagem, conteudo);
             for (int i = 0; i < botoes.Count; i++)
             {
                 var pos = new Vector2(i % Colunas * (Lado + Vao), i / Colunas * (Lado + Vao));
-                var r = botoes[i].GizmoOnGUI(pos, Lado, new GizmoRenderParms());
+                var r = ((Command)botoes[i]).GizmoOnGUIShrunk(pos, Lado, new GizmoRenderParms());
                 if (r.State != GizmoState.Interacted && r.State != GizmoState.OpenedFloatMenu) continue;
                 bool direito = r.InteractEvent.button == 1;
                 botoes[i].ProcessInput(r.InteractEvent);

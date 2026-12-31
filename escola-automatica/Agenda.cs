@@ -25,6 +25,14 @@ namespace EscolaAutomatica
             var vivas = classes.Select(g => g.timeAssignmentDefName).ToHashSet();
             foreach (var g in classes)
             {
+                // Cancelled for the day: the hours stay free until Progression: Education puts them
+                // back itself. Better Pawn Control may still hold them, so they are cleared again.
+                if (g.cancelledUntilTick > Find.TickManager.TicksGame)
+                {
+                    var ocupados = g.AllParticipants.Where(p => p?.timetable?.times?.Any(t => t?.defName == g.timeAssignmentDefName) == true).ToList();
+                    if (ocupados.Count > 0) TimeAssignmentUtility.ClearScheduleFromPawns(g, ocupados);
+                    continue;
+                }
                 if (g.suspended || !g.AllParticipants.Any(p => Faltando(g, p, vivas))) continue;
                 TimeAssignmentUtility.ApplyScheduleToPawns(g, g.AllParticipants);
                 Log.Message("[EscolaAutomatica] Class hours put back in the timetable: " + g.className);
