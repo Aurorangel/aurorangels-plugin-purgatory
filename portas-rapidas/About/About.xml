@@ -8,7 +8,11 @@
   <loadAfter><li>brrainz.harmony</li></loadAfter>
   <description>Once autodoor research is done, all your ordinary doors (including gates, animal flaps, wide doors and mod doors) open as fast as an autodoor of the same material, with no power needed. Doors that use power still need power.
 
+With the Teleport Door mod: once its research is done, crossing any of your doors also teleports people to another of your doors when that makes the walk much shorter. No power needed.
+
 PT-BR: Depois da pesquisa de autodoor, todas as suas portas comuns (incluindo portões, portinholas de animais, portas largas e portas de mods) abrem tão rápido quanto uma autodoor do mesmo material, sem precisar de energia. Portas que usam energia continuam precisando dela.
+
+Com o mod Teleport Door: com a pesquisa dele concluída, atravessar qualquer porta sua também teleporta a pessoa para outra porta sua quando isso encurta bem o caminho. Sem energia.
 
 [AI-assisted]</description>
 </ModMetaData>

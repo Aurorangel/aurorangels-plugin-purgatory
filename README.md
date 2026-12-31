@@ -78,6 +78,7 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 - [Underground Vault](https://steamcommunity.com/sharedfiles/filedetails/?id=2939819491) by MrHydralisk, whose terminals vault-espacos expands with max module slots.
 - [Transmog](https://steamcommunity.com/sharedfiles/filedetails/?id=3271763359) by [Effe](https://steamcommunity.com/profiles/76561198097473116), whose Gene Looks feature correcoes-menus moves to the Transmog tab.
 - [Enchant Quality Plus](https://steamcommunity.com/sharedfiles/filedetails/?id=3163341378) by [technomancer](https://steamcommunity.com/profiles/76561198022839877), whose BookContentHelper API psycasts-em-area uses to preserve book titles when upgrading quality.
+- [Teleport Door](https://steamcommunity.com/sharedfiles/filedetails/?id=2992224079) by akreedz, which portas-rapidas integrates with for door-to-door teleportation when its research is complete.
 
 ## license
 
