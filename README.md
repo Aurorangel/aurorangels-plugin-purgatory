@@ -77,6 +77,7 @@ CommonLibSSE-NG is compiled once but linked into each dll, which is why the mods
 - [Vanilla Furniture Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1718190143) by the Vanilla Expanded team, whose computer simulador-pratica uses for practical training.
 - [Underground Vault](https://steamcommunity.com/sharedfiles/filedetails/?id=2939819491) by MrHydralisk, whose terminals vault-espacos expands with max module slots.
 - [Transmog](https://steamcommunity.com/sharedfiles/filedetails/?id=3271763359) by [Effe](https://steamcommunity.com/profiles/76561198097473116), whose Gene Looks feature correcoes-menus moves to the Transmog tab.
+- [Enchant Quality Plus](https://steamcommunity.com/sharedfiles/filedetails/?id=3163341378) by [technomancer](https://steamcommunity.com/profiles/76561198022839877), whose BookContentHelper API psycasts-em-area uses to preserve book titles when upgrading quality.
 
 ## license
 
