@@ -13,7 +13,12 @@ namespace PortasRapidas
         static readonly ThingDef Autodoor = DefDatabase<ThingDef>.GetNamedSilentFail("Autodoor");
         static readonly ResearchProjectDef Fallback = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Autodoors");
 
-        static Patch() => Apply(new Harmony("local.autodoorupgrade"));
+        static Patch()
+        {
+            var harmony = new Harmony("local.autodoorupgrade");
+            Apply(harmony);
+            Teleporte.Apply(harmony);
+        }
 
         public static void Apply(Harmony harmony)
         {
